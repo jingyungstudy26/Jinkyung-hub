@@ -157,7 +157,6 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
   color:var(--ink);background:color-mix(in srgb,var(--c) 26%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
 .sh-quote{position:relative;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--c) 13%,transparent);
   border:1px solid color-mix(in srgb,var(--c) 26%,transparent);font-size:13.5px;line-height:1.55;font-weight:700;letter-spacing:-.2px}
-.sh-quote::before{content:"“";font-size:26px;line-height:0;position:relative;top:6px;margin-right:2px;opacity:.5}
 .sh-h3{margin:16px 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:850}
 .sh-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 .sh-list li{position:relative;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all}
@@ -185,6 +184,11 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
   .crew-card .who{flex:1 1 auto}
   .crew-card .st{flex:0 0 auto}
   .foot{grid-area:foot;margin-top:4px;text-align:left}
+}
+
+@media (min-width:720px){
+  .sheet{place-items:center;padding:16px}
+  .sheet-card{border-radius:24px}
 }
 
 @media (max-width:760px){
@@ -290,8 +294,11 @@ const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 
 /* ---------- 스킨 ---------- */
 const skinBtns = $$('.seg button');
+const THEME = { clay: '#FBF2E6', pastel: '#F6F1FF', dark: '#0A0F1C' };
 function setSkin(skin) {
   document.documentElement.dataset.skin = skin;
+  const mt = document.querySelector('meta[name="theme-color"]');
+  if (mt) mt.setAttribute('content', THEME[skin] || '#FBF2E6');
   skinBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skin === skin)));
   try { localStorage.setItem('jo.skin', skin); } catch (e) {}
 }
