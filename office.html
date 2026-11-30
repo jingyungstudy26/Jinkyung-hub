@@ -565,7 +565,7 @@ body.drawer-open{overflow:hidden}
       <span class="chip" id="shChip">가동 중</span>
     </div>
     <p class="sh-quote" id="shQuote"></p>
-    <h3 class="sh-h3">지금 하는 일</h3>
+    <h3 class="sh-h3" id="shListH">지금 하는 일</h3>
     <ul class="sh-list" id="shList"></ul>
     <h3 class="sh-h3">바로가기</h3>
     <div class="sh-links" id="shLinks"></div>
@@ -889,6 +889,7 @@ function openSheet(id) {
     `<a class="${i === 0 ? 'primary' : ''}" href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l.label} <span aria-hidden="true">→</span></a>`
   ).join('');
   $('#shNote').textContent = a.extra;
+  $('#shListH').textContent = a.status === '가동 중' ? '지금 하는 일' : '준비 상태';
   renderSheetCmds(a);
   const nb = $('#shNotion');
   if (a.notionUrl) {
