@@ -280,6 +280,199 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
 @media (prefers-reduced-motion:reduce){
   .actor,.actor img,.bubble,.crew-card{transition:none!important;animation:none!important}
 }
+
+/* ================= 오피스 채팅 · 승인 대기함 ================= */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.drawer-open{overflow:hidden}
+
+/* 상단 진입 버튼 */
+.quick-act{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  font:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;color:var(--ink);cursor:pointer;white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--chip)),color-mix(in srgb,var(--accent2) 15%,var(--chip)));
+  transition:transform .15s,box-shadow .2s,border-color .2s}
+.quick-act:hover{box-shadow:0 12px 22px -18px var(--accent);border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.quick-act:active{transform:scale(.96)}
+.quick-sep{flex:0 0 auto;width:1px;height:18px;margin:1px 3px 0;background:var(--line)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;
+  border-radius:999px;font-size:10px;font-weight:850;letter-spacing:-.2px;line-height:1;
+  background:var(--accent);color:#fff}
+.badge[data-empty="true"]{background:color-mix(in srgb,var(--ink) 15%,transparent);color:var(--muted)}
+.badge[hidden]{display:none}
+
+/* 드로어 */
+.drawer{position:fixed;inset:0;z-index:90}
+.drawer[hidden]{display:none}
+.drawer-bg{position:absolute;inset:0;background:rgba(24,14,6,.4);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .26s}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(452px,100%);
+  background:var(--panelSolid);color:var(--ink);border-left:1px solid var(--line);
+  box-shadow:-34px 0 70px -44px rgba(0,0,0,.75);
+  padding-top:env(safe-area-inset-top);
+  transform:translateX(30px);opacity:0;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .24s}
+.drawer.on .drawer-bg{opacity:1}
+.drawer.on .drawer-panel{transform:none;opacity:1}
+.dw-head{display:flex;align-items:center;gap:8px;padding:11px 12px 10px;border-bottom:1px solid var(--line)}
+.dw-tabs{display:flex;gap:5px;flex:1 1 auto;min-width:0}
+.dw-tab{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border-radius:12px;cursor:pointer;min-width:0;
+  border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:800;
+  letter-spacing:-.2px;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.dw-tab:hover{color:var(--ink)}
+.dw-tab[aria-selected="true"]{background:var(--chip);border-color:var(--line);color:var(--ink);
+  box-shadow:0 10px 20px -20px rgba(0,0,0,.7)}
+.dw-tab:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
+.dw-x{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--chip);
+  color:var(--ink);font-size:14px;cursor:pointer;display:grid;place-items:center}
+.dw-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.dw-body[hidden]{display:none}
+
+/* 안내 배너 */
+.bstate{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:14px;
+  border:1px dashed color-mix(in srgb,var(--accent) 48%,var(--line));
+  background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.bstate .bd{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent)}
+.bstate b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px}
+.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.bstate p b{color:var(--ink);font-weight:800}
+
+/* 요원 선택 */
+.pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0 3px;margin:0 -2px}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;
+  border:1px solid var(--line);background:var(--chip);color:var(--muted);font:inherit;font-size:12px;font-weight:800;
+  cursor:pointer;transition:border-color .18s,background .18s,color .18s,transform .15s}
+.pick button img{width:20px;height:20px;object-fit:contain}
+.pick button:active{transform:scale(.97)}
+.pick button[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,transparent);
+  background:color-mix(in srgb,var(--c) 20%,var(--chip));box-shadow:0 10px 18px -16px var(--c)}
+
+/* 대화 기록 */
+.clog{flex:1 1 auto;min-height:104px;display:flex;flex-direction:column;gap:8px;overflow:auto;
+  padding:10px;border-radius:14px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.clog .empty{margin:auto;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.clog .empty b{color:var(--ink)}
+.msg{align-self:flex-end;max-width:92%;padding:8px 11px;border-radius:14px 14px 4px 14px;
+  background:color-mix(in srgb,var(--accent) 15%,var(--panelSolid));
+  border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line))}
+.msg p{margin:0;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg .meta{display:block;margin-top:4px;font-size:10px;font-weight:750;color:var(--muted);text-align:right}
+.msg .meta em{font-style:normal;font-weight:850;color:color-mix(in srgb,var(--accent) 78%,var(--ink))}
+
+/* 입력 */
+.cinput{width:100%;min-height:66px;max-height:150px;resize:vertical;padding:11px 12px;border-radius:14px;
+  border:1px solid var(--line);background:var(--panelSolid);color:var(--ink);font:inherit;font-size:13px;line-height:1.5}
+.cinput::placeholder{color:var(--muted)}
+.cinput:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:1px}
+.qline{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 -2px}
+.qline::-webkit-scrollbar{display:none}
+.qline button{flex:0 0 auto;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:6px 10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);
+  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.qline button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 52%,transparent)}
+
+/* 버튼 */
+.cact{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:13px;
+  font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;color:var(--ink);
+  text-decoration:none;border:1px solid var(--line);background:var(--chip);
+  transition:transform .15s,box-shadow .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{flex:0 0 auto}
+.btn.primary{flex:1 1 auto;border-color:transparent;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 14px 26px -20px var(--accent)}
+
+/* 방 이름 · 안내 문구 */
+.roomline{display:flex;align-items:center;gap:7px;margin:-2px 0 0;font-size:11px;font-weight:700;color:var(--muted)}
+.roomtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:850;
+  color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));
+  background:color-mix(in srgb,var(--accent) 14%,var(--chip))}
+.hint{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.hint b{color:var(--ink);font-weight:800}
+
+/* 샘플 표시 */
+.ap-sample{display:flex;gap:8px;align-items:flex-start;margin:0;padding:9px 11px;border-radius:12px;
+  font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all;
+  border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.ap-sample span{flex:0 0 auto;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:850;
+  letter-spacing:.02em;color:#fff;background:var(--accent)}
+.ap-sample b{color:var(--ink);font-weight:800}
+
+/* 승인 대기함 */
+.ap-guide{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.ap-guide li{position:relative;padding-left:27px;font-size:12px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.ap-guide li b{font-weight:850}
+.ap-guide li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;
+  width:18px;height:18px;border-radius:6px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:850;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+.ap-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.ap-note b{color:var(--ink);font-weight:800}
+.ap-note[hidden]{display:none}
+.ap-list{display:flex;flex-direction:column;gap:9px}
+.ap-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:15px;
+  border:1px solid var(--line);background:var(--panelSolid)}
+.ap-card[data-demo="1"]{border-style:dashed;background:color-mix(in srgb,var(--ink) 2.5%,transparent)}
+.ap-card .ap-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ap-card .ap-agent{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink)}
+.ap-card .ap-agent img{width:18px;height:18px;object-fit:contain}
+.ap-card .ap-kind{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--c,#E8825E) 24%,transparent);color:var(--ink)}
+.ap-card .ap-demo{margin-left:auto;font-size:10px;font-weight:850;padding:2px 7px;border-radius:999px;
+  border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);color:var(--muted)}
+.ap-card h4{margin:0;font-size:13px;font-weight:850;letter-spacing:-.25px;word-break:keep-all}
+.ap-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.ap-card .ap-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted)}
+.ap-card .ap-meta b{color:var(--ink);font-weight:850}
+.ap-card .ap-btns{display:flex;gap:6px;margin-top:1px}
+.ap-card .ap-btns button{flex:1 1 0;padding:8px 10px;border-radius:10px;font:inherit;font-size:11.5px;font-weight:850;
+  cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.ap-card .ap-btns button:active{transform:scale(.98)}
+.ap-card .ap-btns button.ok{background:color-mix(in srgb,#3EC48F 20%,transparent);
+  border-color:color-mix(in srgb,#3EC48F 42%,var(--line))}
+.ap-card .ap-btns button.hold{background:color-mix(in srgb,var(--muted) 12%,transparent)}
+
+/* 상세 카드: 지시 복사 */
+.sh-cmds{display:flex;flex-direction:column;gap:7px}
+.sh-cmd{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;
+  line-height:1.45;cursor:pointer;transition:border-color .18s,transform .15s,background .18s}
+.sh-cmd:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.sh-cmd:active{transform:scale(.99)}
+.sh-cmd[data-done="1"]{border-color:color-mix(in srgb,#3EC48F 55%,transparent);
+  background:color-mix(in srgb,#3EC48F 12%,transparent)}
+.sh-cmd .ic{flex:0 0 22px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 26%,transparent);font-size:11px;font-weight:850}
+.sh-cmd .tx{flex:1 1 auto;word-break:keep-all}
+.sh-chatlink{width:100%;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 12px;border-radius:13px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--accent) 52%,var(--line));
+  background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--ink);font:inherit;
+  font-size:12.5px;font-weight:800}
+.sh-chatlink:active{transform:scale(.99)}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;
+  max-width:min(92vw,430px);padding:11px 16px;border-radius:999px;text-align:center;
+  background:var(--ink);color:var(--panelSolid);font-size:12.5px;font-weight:750;letter-spacing:-.2px;
+  box-shadow:0 20px 36px -24px rgba(0,0,0,.85);opacity:0;pointer-events:none;
+  transform:translate(-50%,14px);transition:opacity .22s,transform .26s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast[hidden]{display:none}
+
+@media (max-width:720px){
+  .drawer-panel{top:auto;left:0;right:0;bottom:0;width:100%;height:min(88dvh,760px);
+    border-left:0;border-top:1px solid var(--line);border-radius:24px 24px 0 0;
+    padding-top:0;box-shadow:0 -34px 60px -40px rgba(0,0,0,.8);transform:translateY(30px)}
+  .drawer.on .drawer-panel{transform:none}
+  .dw-head{padding-top:12px}
+  .dw-tab{padding:8px 10px;font-size:12px}
+  .quick-act{font-size:11.5px;padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -304,7 +497,10 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
         <button data-skin="dark" aria-pressed="false">다크</button>
       </div>
     </div>
-    <nav class="quick" aria-label="기존 허브 바로가기">
+    <nav class="quick" aria-label="오피스 기능과 기존 허브 바로가기">
+      <button class="quick-act" id="chatOpenBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">💬 오피스 채팅</button>
+      <button class="quick-act" id="apOpenBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">✅ 승인 대기함 <span class="badge" id="apBadgeTop" data-empty="true">샘플</span></button>
+      <span class="quick-sep" aria-hidden="true"></span>
       <a href="./index.html">🏠 허브</a>
       <a href="./moneybook.html">💰 머니북</a>
       <a href="./roadmap.html">🗺️ 로드맵</a>
@@ -341,7 +537,7 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
 
     <p class="foot">
       펭귄 요원 6명은 진경 님의 실제 프로젝트를 맡고 있어요 · 잠금 페이지(머니북·로드맵)는 각자 비밀번호로 열려요<br>
-      지금은 상태 보드예요. 요원과 직접 대화하는 기능은 다음 버전에서 붙일게요.<br>
+      위의 <b>오피스 채팅</b>에서 방을 고르면 <b>[방이름]</b> 태그가 붙은 지시 문구가 복사돼요 · 노션 <b>📥 비서실 업무 접수함</b>이나 피클 채팅에 붙여넣으면 돼요.<br>
       휴대폰에서는 크롬 메뉴 <b>앱 설치</b>(또는 홈 화면에 추가)로 두면 앱처럼 열려요.
     </p>
   </main>
@@ -369,9 +565,68 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
       <span class="nb-body"><b id="shNotionLabel">노션 페이지 열기</b><em id="shNotionSub">Notion에서 이어서 보기</em></span>
       <span class="nb-go" aria-hidden="true">↗</span>
     </a>
+    <h3 class="sh-h3">자주 쓰는 지시 · 누르면 복사</h3>
+    <div class="sh-cmds" id="shCmds"></div>
+    <button class="sh-chatlink" id="shChat" type="button">💬 이 요원과 오피스 채팅 열기 <span aria-hidden="true">→</span></button>
     <p class="sh-note" id="shNote"></p>
   </div>
 </div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-bg" data-dclose></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dwTitle">
+    <h2 id="dwTitle" class="sr-only">오피스 채팅과 승인 대기함</h2>
+    <div class="dw-head">
+      <div class="dw-tabs" role="tablist" aria-label="오피스 패널">
+        <button class="dw-tab" id="tabChat" data-tab="chat" type="button" role="tab" aria-selected="true" aria-controls="paneChat">💬 오피스 채팅</button>
+        <button class="dw-tab" id="tabApprove" data-tab="approve" type="button" role="tab" aria-selected="false" aria-controls="paneApprove">✅ 승인 대기함 <span class="badge" id="apBadge" data-empty="true">샘플</span></button>
+      </div>
+      <button class="dw-x" type="button" data-dclose aria-label="닫기">✕</button>
+    </div>
+
+    <section class="dw-body" id="paneChat" role="tabpanel" aria-labelledby="tabChat">
+      <div class="bstate">
+        <span class="bd" aria-hidden="true"></span>
+        <div>
+          <b>복사해서 쓰는 오피스 채팅</b>
+          <p>정적 페이지라 바로 전송하지 않아요. 지시를 복사해 <b>노션 접수함</b>에 붙이거나 피클 채팅에 보내면 돼요.</p>
+        </div>
+      </div>
+      <div class="pick" id="pick" role="group" aria-label="요원 방 선택"></div>
+      <div class="clog" id="clog" aria-live="polite"></div>
+      <p class="roomline"><span class="roomtag" id="roomTag">[피클]</span> 방 이름이 문구 앞에 자동으로 붙어요</p>
+      <label class="sr-only" for="chatInput">요원에게 보낼 지시</label>
+      <textarea class="cinput" id="chatInput" rows="3" placeholder="예: 내일 10시 전형료 알람 걸어줘 (Ctrl+Enter로 복사)"></textarea>
+      <div class="qline" id="qline" aria-label="자주 쓰는 지시 문구"></div>
+      <div class="cact">
+        <button class="btn primary" id="chatCopyBtn" type="button">⧉ 지시 문구 복사</button>
+        <a class="btn ghost" href="https://app.notion.com/p/4209b60a909a81e1bd77d95187852e0e" target="_blank" rel="noopener">📥 Notion 접수함</a>
+      </div>
+      <p class="hint">복사한 문구를 노션 <b>📥 비서실 업무 접수함</b>의 <b>업무</b>칸에 붙여넣거나, 피클 채팅에 그대로 보내면 돼요.</p>
+    </section>
+
+    <section class="dw-body" id="paneApprove" role="tabpanel" aria-labelledby="tabApprove" hidden>
+      <div class="bstate">
+        <span class="bd" aria-hidden="true"></span>
+        <div>
+          <b>노션 접수함 '확인대기'와 이어지는 자리예요</b>
+          <p>요원이 승인이 필요한 일을 <b>📥 비서실 업무 접수함</b>에 <b>확인대기</b>로 올리면, 여기서 상태 변화를 확인해요.</p>
+        </div>
+      </div>
+      <ol class="ap-guide">
+        <li><b>지시 복사</b> — 채팅 탭에서 방을 고르고 문구를 복사해 붙여넣기</li>
+        <li><b>접수함에 도착</b> — 상태가 <b>접수</b>로 시작해요</li>
+        <li><b>요원이 작업</b> — 승인이 필요하면 상태를 <b>확인대기</b>로 올려요</li>
+        <li><b>최종 승인</b> — 노션 접수함이나 피클 채팅에서 승인·보류를 정해요</li>
+      </ol>
+      <p class="ap-sample"><span>샘플 예시</span>아래 두 장은 <b>화면 모양을 보여 주는 가짜 데이터</b>예요. 실제 접수함에 올라온 승인 건이 아니에요.</p>
+      <div class="ap-list" id="apList"></div>
+      <a class="btn primary" href="https://app.notion.com/p/4209b60a909a81e1bd77d95187852e0e" target="_blank" rel="noopener">📥 Notion 접수함 열기</a>
+      <p class="hint">카드의 <b>승인·보류</b>는 모양만 있는 버튼이에요. 누르면 어디서 최종 승인하는지 안내만 나와요. 접수함에서 상태를 <b>확인대기</b>로 걸러 보면 지금 정할 것만 볼 수 있어요.</p>
+    </section>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 const AGENTS = [{"id": "pickle", "name": "피클", "role": "총괄 비서", "color": "#F5C13B", "status": "가동 중", "quote": "서울대 메일 발송 끝! 이제 전형료 5만 원만 챙기면 돼요.", "lines": ["오늘 아침 브리핑 발송 · 일정·메일 점검 완료", "서울대 지원서 17:11 발송 확인 → 12/3까지 전형료 5만 원", "수다모드·알람·리마인드까지 여기서 총괄"], "extra": "오늘 06:47 브리핑 · 내일 10:00 전형료 알람", "notionUrl": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "notionLabel": "📒 공유 보드 열기", "notionSub": "진경 × 피클 × 클로드 × ChatGPT", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "money", "name": "머니", "role": "1억 가계부 · 자산", "color": "#4FBF9B", "status": "집계 중", "quote": "이번 달 생활비랑 1억까지 남은 거리, 같이 볼까요?", "lines": ["머니북 1억 로드맵 · 이번 달 소비 분석", "CMA·카드 정리, 숨은 돈 회수 목록 관리", "잠금 페이지라 여기서는 숫자를 안 보여줘요"], "extra": "머니북은 6자리 비밀번호로 잠겨 있어요", "notionUrl": "https://app.notion.com/p/1-4199b60a909a81bd848ff2dd4afdd2aa", "notionLabel": "💰 1억 자산·예산 열기", "notionSub": "1억 자산·예산", "links": [{"href": "./moneybook.html", "label": "💰 머니북 1억 가계부"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "tutor", "name": "튜터", "role": "한국어 · 인바운드", "color": "#F08265", "status": "준비 중", "quote": "관통사는 영어부터, 12월엔 체험 상품 1개!", "lines": ["외국인 한국어 파일럿 · 관통사(영어) 2027-08 목표", "인바운드 투어 로드맵 Phase 1~4 정리", "12/9 무료강의 전까지 컨셉 1줄 + 질문 리스트"], "extra": "파일럿 컨셉 3안 중 선택 대기", "notionUrl": "https://app.notion.com/p/4249b60a909a818aba6dd7c5de888b63", "notionLabel": "🗺️ 인바운드 로드맵 열기", "notionSub": "인바운드 투어 파일럿 & 관통사 실행 로드맵", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "trend", "name": "트렌드", "role": "시황 · 리서치", "color": "#F09A4E", "status": "출근 완료", "quote": "평일 아침 KB 모닝코멘트, 쉽게 풀어서 드려요.", "lines": ["평일 아침 KB 모닝코멘트 요약 + 쉬운 해설", "노션 트렌드 허브에 매일 쌓는 중", "관심 키워드: 글로벌 숏폼 · K-뷰티 · 인바운드"], "extra": "평일 아침 자동 정리", "notionUrl": "https://app.notion.com/p/41b9b60a909a8146b4e5d28f5d1c4c34", "notionLabel": "🌐 트렌드 허브 열기", "notionSub": "국내·해외·방한외국인 트렌드 허브", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "career", "name": "커리어", "role": "진학 · 이직", "color": "#8B6BE0", "status": "면접 대기", "quote": "12/5 서울대 면접, 12/6 에르메스 마감이에요!", "lines": ["서울대 한국어교육 지도자과정 30기 · 서류 마감 완료", "12/5(토) 면접 → 발표 12/11", "에르메스 H-Navigator · 12/6 23:59 마감"], "extra": "면접 준비 자료는 로드맵에 있어요", "notionUrl": "https://app.notion.com/p/30-4219b60a909a813e9568c6853490054b", "notionLabel": "📝 서울대 지원서 열기", "notionSub": "한국어교육 지도자과정 30기 · 면접 12/5", "links": [{"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "gonggong", "name": "공공이", "role": "블로그 · 글로벌 창구", "color": "#71A9D6", "status": "연재 중", "quote": "오늘도 뒤뚱, 공공이 — 오늘 글 소재 골라 둘까요?", "lines": ["네이버 블로그 '오늘도 뒤뚱, 공공이' 운영", "X·Threads 한국 추천 콘텐츠 창구 (초안까지)", "사람 냄새 나는 일상 + 공공이 캐릭터"], "extra": "블로그 · X · Threads 초안 담당", "notionUrl": "https://app.notion.com/p/41c9b60a909a818b8b8af050c4ba0fc5", "notionLabel": "✍️ 글감 창고 열기", "notionSub": "네이버 블로그 주제 & 글감 창고", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}];
@@ -457,6 +712,7 @@ function openSheet(id) {
     `<a class="${i === 0 ? 'primary' : ''}" href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l.label} <span aria-hidden="true">→</span></a>`
   ).join('');
   $('#shNote').textContent = a.extra;
+  renderSheetCmds(a);
   const nb = $('#shNotion');
   if (a.notionUrl) {
     nb.href = a.notionUrl;
@@ -481,6 +737,243 @@ $$('.actor,.crew-card').forEach(el => el.addEventListener('click', () => openShe
 $$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
+/* ================= 오피스 채팅 · 승인 대기함 =================
+   공개 GitHub Pages(정적 페이지)라서 서버 전송이나 Notion API 호출은 하지 않습니다.
+   - 채팅: 방(요원)을 고르면 [방이름] 태그가 앞에 붙은 지시 문구를 복사 → 노션 접수함/피클 채팅에 붙여넣기
+   - 승인 대기함: 노션 '📥 비서실 업무 접수함'의 상태 '확인대기' 흐름을 안내하고, 카드 모양은 샘플로 보여 줌
+   - Notion API 키는 프론트에 넣지 않습니다(공개 저장소 노출 방지). */
+const CMD = {
+  pickle: [
+    '오늘 일정·메일·할 일 한 번에 브리핑해줘',
+    '이번 주 마감 중에 내가 놓친 것만 짚어줘'
+  ],
+  money: [
+    '이번 달 지출에서 줄일 수 있는 항목 3개만 뽑아줘',
+    '1억까지 남은 금액과 예상 도달 시점 계산해줘'
+  ],
+  career: [
+    '서울대 면접 예상 질문 5개와 답변 포인트 잡아줘',
+    '내 경력에 맞는 공고만 걸러서 지원할 만한 3곳 보여줘'
+  ],
+  tutor: [
+    '12/9 무료강의에서 물어볼 질문 리스트 정리해줘',
+    '외국인 한국어 파일럿 체험 상품 컨셉 3안 비교해줘'
+  ],
+  gonggong: [
+    '이번 주 블로그 글감 5개만 뽑아줘',
+    '임시저장 초안 하나 골라서 발행 문장으로 다듬어줘'
+  ],
+  trend: [
+    '오늘 KB 모닝코멘트를 쉽게 해설해줘',
+    '이번 주 환율·금리 흐름 요약해줘'
+  ]
+};
+/* 승인 대기함 카드 모양을 보여 주는 샘플(가짜 데이터) */
+const DEMO_AP = [
+  { agent: 'career', kind: '결제', title: '서울대 전형료 50,000원 납부',
+    detail: '한국어교육 지도자과정 30기 · 납부 링크를 열어 결제하는 단계',
+    meta: [{ k: '금액', v: '50,000원' }, { k: '기한', v: '12/3' }] },
+  { agent: 'career', kind: '외부 제출', title: '에르메스 H-Navigator 지원서 제출',
+    detail: '지원서 최종 확인 후 제출 · 한 번 내면 되돌릴 수 없어요',
+    meta: [{ k: '기한', v: '12/6 23:59' }] }
+];
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const agentOf = id => AGENTS.find(a => a.id === id) || AGENTS[0];
+const roomTag = id => '[' + agentOf(id).name + ']';
+function compose(agentId, text) { return roomTag(agentId) + ' ' + String(text).trim(); }
+
+/* ---- 토스트 ---- */
+let toastT = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('on'));
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.hidden = true; }, 260); }, 2600);
+}
+
+/* ---- 클립보드 ---- */
+async function copyText(t) {
+  if (!t) return false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* ---- 드로어 ---- */
+const drawerEl = $('#drawer');
+let lastDrawerFocus = null;
+function switchTab(tab) {
+  const isChat = tab !== 'approve';
+  $('#tabChat').setAttribute('aria-selected', String(isChat));
+  $('#tabApprove').setAttribute('aria-selected', String(!isChat));
+  $('#paneChat').hidden = !isChat;
+  $('#paneApprove').hidden = isChat;
+}
+function openDrawer(tab, agentId) {
+  if (!sheet.hidden) closeSheet();
+  if (agentId) { chatAgent = agentId; renderPick(); renderQuick(); renderLog(); }
+  lastDrawerFocus = document.activeElement;
+  drawerEl.hidden = false;
+  document.body.classList.add('drawer-open');
+  requestAnimationFrame(() => drawerEl.classList.add('on'));
+  switchTab(tab || 'chat');
+  setTimeout(() => { const t = $(tab === 'approve' ? '#tabApprove' : '#tabChat'); if (t) t.focus(); }, 80);
+}
+function closeDrawer() {
+  drawerEl.classList.remove('on');
+  document.body.classList.remove('drawer-open');
+  setTimeout(() => { drawerEl.hidden = true; }, 280);
+  if (lastDrawerFocus && lastDrawerFocus.focus) lastDrawerFocus.focus();
+}
+$('#chatOpenBtn').addEventListener('click', () => openDrawer('chat'));
+$('#apOpenBtn').addEventListener('click', () => openDrawer('approve'));
+$$('[data-dclose]').forEach(el => el.addEventListener('click', closeDrawer));
+$$('.dw-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !drawerEl.hidden) closeDrawer();
+});
+
+/* ---- 방 선택 · 대화 기록 ---- */
+const CHAT_KEY = 'jo.chat';
+let chatAgent = 'pickle';
+let chat = {};
+try { chat = JSON.parse(localStorage.getItem(CHAT_KEY) || '{}') || {}; } catch (e) { chat = {}; }
+function saveChat() { try { localStorage.setItem(CHAT_KEY, JSON.stringify(chat)); } catch (e) {} }
+function renderPick() {
+  $('#pick').innerHTML = AGENTS.map(a =>
+    `<button type="button" data-agent="${a.id}" style="--c:${a.color}" aria-pressed="${a.id === chatAgent}">` +
+    `<img src="assets/penguins/${a.id}.png" alt=""><span>${esc(a.name)}</span></button>`
+  ).join('');
+}
+function renderRoomTag() {
+  const el = $('#roomTag');
+  if (el) el.textContent = roomTag(chatAgent);
+}
+function renderQuick() {
+  const list = CMD[chatAgent] || [];
+  $('#qline').innerHTML = list.map((t, i) =>
+    `<button type="button" data-qi="${i}" title="눌러서 입력창에 넣기">${esc(t)}</button>`
+  ).join('');
+}
+function renderLog() {
+  const items = chat[chatAgent] || [];
+  const log = $('#clog');
+  if (!items.length) {
+    log.innerHTML = `<p class="empty"><b>${esc(roomTag(chatAgent))}</b> 방에 남긴 지시가 아직 없어요.<br>아래에 적고 <b>지시 문구 복사</b>를 누르면 방 이름까지 붙어서 복사돼요.</p>`;
+    return;
+  }
+  log.innerHTML = items.map(m => {
+    const d = new Date(m.at);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `<div class="msg"><p>${esc(m.text)}</p><span class="meta">${hh}:${mm} · <em>복사됨</em></span></div>`;
+  }).join('');
+  log.scrollTop = log.scrollHeight;
+}
+function pushLog(text) {
+  (chat[chatAgent] = chat[chatAgent] || []).push({ text, at: new Date().toISOString() });
+  chat[chatAgent] = chat[chatAgent].slice(-30);
+  saveChat(); renderLog();
+}
+$('#pick').addEventListener('click', e => {
+  const b = e.target.closest('button[data-agent]'); if (!b) return;
+  chatAgent = b.dataset.agent;
+  renderPick(); renderRoomTag(); renderQuick(); renderLog();
+});
+$('#qline').addEventListener('click', e => {
+  const b = e.target.closest('button[data-qi]'); if (!b) return;
+  const list = CMD[chatAgent] || [];
+  $('#chatInput').value = list[Number(b.dataset.qi)] || '';
+  $('#chatInput').focus();
+});
+
+/* ---- 지시 문구 복사 ---- */
+async function copyInstruction(agentId, text) {
+  const ok = await copyText(compose(agentId, text));
+  if (!ok) { toast('복사가 안 됐어요 · 입력창을 길게 눌러 직접 복사해 주세요'); return false; }
+  return true;
+}
+$('#chatCopyBtn').addEventListener('click', async () => {
+  const text = $('#chatInput').value.trim();
+  if (!text) { toast('먼저 지시할 내용을 적어 주세요'); $('#chatInput').focus(); return; }
+  if (await copyInstruction(chatAgent, text)) {
+    pushLog(compose(chatAgent, text));
+    toast(roomTag(chatAgent) + ' 지시 문구를 복사했어요 · 접수함이나 피클 채팅에 붙여넣으세요');
+  }
+});
+$('#chatInput').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('#chatCopyBtn').click(); }
+});
+
+/* ---- 승인 대기함(샘플 카드) ---- */
+function apCardHTML(item) {
+  const a = agentOf(item.agent);
+  const pairs = (item.meta || []).map(p => ({ k: p.k, v: p.v }));
+  return `<article class="ap-card" data-demo="1" style="--c:${a.color}">
+    <div class="ap-top">
+      <span class="ap-agent"><img src="assets/penguins/${a.id}.png" alt="">${esc(a.name)}</span>
+      <span class="ap-kind">${esc(item.kind || '승인 요청')}</span>
+      <span class="ap-demo">샘플 예시</span>
+    </div>
+    <h4>${esc(item.title)}</h4>
+    ${item.detail ? `<p>${esc(item.detail)}</p>` : ''}
+    <div class="ap-meta">${pairs.map(p => `<span>${esc(p.k)} <b>${esc(p.v)}</b></span>`).join('')}</div>
+    <div class="ap-btns">
+      <button type="button" class="ok" data-ap-action="approve">✓ 승인</button>
+      <button type="button" class="hold" data-ap-action="hold">⏸ 보류</button>
+    </div>
+  </article>`;
+}
+function renderApprovals() {
+  $('#apList').innerHTML = DEMO_AP.map(apCardHTML).join('');
+}
+$('#apList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ap-action]'); if (!b) return;
+  const where = "노션 접수함 '확인대기' 또는 피클 채팅";
+  toast(b.dataset.apAction === 'approve'
+    ? where + '에서 최종 승인해 주세요'
+    : where + '에서 보류 의사를 알려 주세요');
+});
+
+/* ---- 상세 카드: 요원별 지시 복사 ---- */
+function renderSheetCmds(a) {
+  const list = CMD[a.id] || [];
+  $('#shCmds').innerHTML = list.map((t, i) =>
+    `<button type="button" class="sh-cmd" data-cmd="${i}"><span class="ic" aria-hidden="true">⧉</span><span class="tx">${esc(t)}</span></button>`
+  ).join('');
+  const link = $('#shChat');
+  link.dataset.agent = a.id;
+  link.setAttribute('aria-label', a.name + ' 방으로 오피스 채팅 열기');
+}
+$('#shCmds').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-cmd]'); if (!b) return;
+  const id = ($('#shChat').dataset.agent) || 'pickle';
+  const text = (CMD[id] || [])[Number(b.dataset.cmd)] || '';
+  if (!text) return;
+  if (await copyInstruction(id, text)) {
+    b.dataset.done = '1';
+    setTimeout(() => { b.dataset.done = '0'; }, 1600);
+    toast(roomTag(id) + ' 지시 문구를 복사했어요 · 접수함이나 피클 채팅에 붙여넣으세요');
+  }
+});
+$('#shChat').addEventListener('click', () => {
+  const id = $('#shChat').dataset.agent || 'pickle';
+  openDrawer('chat', id);
+});
+
+/* ---- 시작 ---- */
+renderPick(); renderRoomTag(); renderQuick(); renderLog(); renderApprovals();
 </script>
 <script>
 /* PWA: 홈 화면 앱으로 설치·오프라인 열람 */

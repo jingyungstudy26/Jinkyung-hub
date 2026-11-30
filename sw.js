@@ -1,5 +1,5 @@
 /* 진경's AI 오피스 — 오프라인에서도 열리게 하는 서비스 워커 (network-first) */
-const CACHE = 'ai-office-v1';
+const CACHE = 'ai-office-v2';
 const SHELL = [
   './office.html',
   './manifest.json',
