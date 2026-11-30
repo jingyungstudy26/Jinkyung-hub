@@ -334,7 +334,7 @@ body.drawer-open{overflow:hidden}
 .bstate .bd{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--accent2);
   box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent)}
 .bstate>div>b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px}
-.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .bstate p b{display:inline;font-size:inherit;letter-spacing:normal;color:var(--ink);font-weight:800}
 
 /* 요원 선택 */
@@ -359,7 +359,7 @@ body.drawer-open{overflow:hidden}
 .clog{flex:1 1 auto;min-height:104px;display:flex;flex-direction:column;gap:8px;overflow:auto;
   padding:10px;border-radius:14px;border:1px solid var(--line);
   background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
-.clog .empty{margin:auto;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.clog .empty{margin:auto;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .clog .empty b{color:var(--ink)}
 .msg{align-self:flex-end;max-width:92%;padding:8px 11px;border-radius:14px 14px 4px 14px;
   background:color-mix(in srgb,var(--accent) 15%,var(--panelSolid));
@@ -398,13 +398,13 @@ body.drawer-open{overflow:hidden}
 .roomtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:850;
   color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));
   background:color-mix(in srgb,var(--accent) 14%,var(--chip))}
-.hint{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted)}
+.hint{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
 .hint b{color:var(--ink);font-weight:800}
 
 /* 샘플 표시 */
 .dw-body>.btn{flex:0 0 auto}
 .ap-sample{display:block;margin:0;padding:9px 11px;border-radius:12px;
-  font-size:11px;line-height:1.6;color:var(--muted);
+  font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all;
   border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
   background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .ap-sample>span{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:999px;
@@ -413,7 +413,7 @@ body.drawer-open{overflow:hidden}
 
 /* 승인 대기함 */
 .ap-guide{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
-.ap-guide li{position:relative;padding-left:27px;font-size:12px;line-height:1.5;color:var(--ink)}
+.ap-guide li{position:relative;padding-left:27px;font-size:12px;line-height:1.5;color:var(--ink);word-break:keep-all}
 .ap-guide li b{font-weight:850}
 .ap-guide li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;
   width:18px;height:18px;border-radius:6px;display:grid;place-items:center;
@@ -432,8 +432,8 @@ body.drawer-open{overflow:hidden}
   background:color-mix(in srgb,var(--c,#E8825E) 24%,transparent);color:var(--ink)}
 .ap-card .ap-demo{margin-left:auto;font-size:10px;font-weight:850;padding:2px 7px;border-radius:999px;
   border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);color:var(--muted)}
-.ap-card h4{margin:0;font-size:13px;font-weight:850;letter-spacing:-.25px}
-.ap-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.ap-card h4{margin:0;font-size:13px;font-weight:850;letter-spacing:-.25px;word-break:keep-all}
+.ap-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
 .ap-card .ap-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted)}
 .ap-card .ap-meta b{color:var(--ink);font-weight:850}
 .ap-card .ap-btns{display:flex;gap:6px;margin-top:1px}
@@ -455,7 +455,7 @@ body.drawer-open{overflow:hidden}
   background:color-mix(in srgb,#3EC48F 12%,transparent)}
 .sh-cmd .ic{flex:0 0 22px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
   background:color-mix(in srgb,var(--c) 26%,transparent);font-size:11px;font-weight:850}
-.sh-cmd .tx{flex:1 1 auto}
+.sh-cmd .tx{flex:1 1 auto;word-break:keep-all}
 .sh-chatlink{width:100%;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px;
   padding:11px 12px;border-radius:13px;cursor:pointer;
   border:1px dashed color-mix(in srgb,var(--accent) 52%,var(--line));
@@ -597,7 +597,7 @@ body.drawer-open{overflow:hidden}
         <span class="bd" aria-hidden="true"></span>
         <div>
           <b>복사해서 쓰는 오피스 채팅</b>
-          <p>정적 페이지라 바로 전송하지 않아요. 지시를 복사해 <b>노션 접수함</b>에 붙이거나 피클 채팅에 보내면 돼요.</p>
+          <p>정적 페이지라 바로 전송하지 않아요. 지시를 복사해서 <b>노션 접수함에</b> 붙이거나 피클 채팅에 보내면 돼요.</p>
         </div>
       </div>
       <div class="pick" id="pick" role="group" aria-label="요원 방 선택"></div>
@@ -611,7 +611,7 @@ body.drawer-open{overflow:hidden}
         <button class="btn primary" id="chatCopyBtn" type="button">⧉ 지시 문구 복사</button>
         <a class="btn ghost" href="https://app.notion.com/p/4209b60a909a81e1bd77d95187852e0e" target="_blank" rel="noopener">📥 Notion 접수함</a>
       </div>
-      <p class="hint">복사한 문구를 노션 <b>📥 비서실 업무 접수함</b>의 <b>업무</b>칸에 붙여넣거나, 피클 채팅에 그대로 보내면 돼요.</p>
+      <p class="hint">복사한 문구를 노션 <b>📥 비서실 업무 접수함의 업무칸에</b> 붙여넣거나, 피클 채팅에 그대로 보내면 돼요.</p>
     </section>
 
     <section class="dw-body" id="paneApprove" role="tabpanel" aria-labelledby="tabApprove" hidden>
@@ -619,19 +619,19 @@ body.drawer-open{overflow:hidden}
         <span class="bd" aria-hidden="true"></span>
         <div>
           <b>노션 접수함 '확인대기'와 이어지는 자리예요</b>
-          <p>요원이 승인이 필요한 일을 <b>📥 비서실 업무 접수함</b>에 <b>확인대기</b>로 올리면, 여기서 상태 변화를 확인해요.</p>
+          <p>요원이 승인이 필요한 일을 <b>📥 비서실 업무 접수함에</b> <b>확인대기로</b> 올리면, 여기서 상태 변화를 확인해요.</p>
         </div>
       </div>
       <ol class="ap-guide">
         <li><b>지시 복사</b> — 채팅 탭에서 방을 고르고 문구를 복사해 붙여넣기</li>
-        <li><b>접수함에 도착</b> — 상태가 <b>접수</b>로 시작해요</li>
-        <li><b>요원이 작업</b> — 승인이 필요하면 상태를 <b>확인대기</b>로 올려요</li>
+        <li><b>접수함에 도착</b> — 상태가 <b>접수로</b> 시작해요</li>
+        <li><b>요원이 작업</b> — 승인이 필요하면 상태를 <b>확인대기로</b> 올려요</li>
         <li><b>최종 승인</b> — 노션 접수함이나 피클 채팅에서 승인·보류를 정해요</li>
       </ol>
-      <p class="ap-sample"><span>샘플 예시</span>아래 두 장은 <b>화면 모양을 보여 주는 가짜 데이터</b>예요. 실제 접수함에 올라온 승인 건이 아니에요.</p>
+      <p class="ap-sample"><span>샘플 예시</span>아래 두 장은 <b>가짜 데이터(샘플)</b>이고, 화면 모양을 보여 주는 용도예요. 실제 접수함에 올라온 승인 건이 아니에요.</p>
       <div class="ap-list" id="apList"></div>
       <a class="btn primary" href="https://app.notion.com/p/4209b60a909a81e1bd77d95187852e0e" target="_blank" rel="noopener">📥 Notion 접수함 열기</a>
-      <p class="hint">카드의 <b>승인·보류</b>는 모양만 있는 버튼이에요. 누르면 어디서 최종 승인하는지 안내만 나와요. 접수함에서 상태를 <b>확인대기</b>로 걸러 보면 지금 정할 것만 볼 수 있어요.</p>
+      <p class="hint">카드의 버튼은 <b>모양만</b> 있어요 — 누르면 어디서 최종 승인하는지 안내만 나와요. 접수함에서 상태를 <b>확인대기로</b> 걸러 보면 지금 정할 것만 볼 수 있어요.</p>
     </section>
   </aside>
 </div>
@@ -925,7 +925,7 @@ const CMD = {
   ],
   money: [
     '이번 달 지출에서 줄일 수 있는 항목 3개만 뽑아줘',
-    '1억까지 남은 금액과 예상 도달 시점 계산해줘'
+    '고정비·구독 중에 정리할 것 3개만 골라줘'
   ],
   career: [
     '서울대 면접 예상 질문 5개와 답변 포인트 잡아줘',
@@ -1042,7 +1042,7 @@ function renderRoomTag() {
     const off = a.status !== '가동 중';
     warn.hidden = !off;
     warn.innerHTML = off
-      ? `<b>${esc(a.name)}</b>는 아직 준비 중인 방이에요 · 이 일은 <b>피클(#내사업)</b>이 대신 봐요.`
+      ? `<b>${esc(a.name)} 방</b>은 아직 준비 중이에요 · 이 일은 <b>피클(#내사업)이</b> 대신 봐요.`
       : '';
   }
 }
@@ -1056,7 +1056,7 @@ function renderLog() {
   const items = chat[chatAgent] || [];
   const log = $('#clog');
   if (!items.length) {
-    log.innerHTML = `<p class="empty"><b>${esc(roomTag(chatAgent))}</b> 방에 남긴 지시가 아직 없어요.<br>아래에 적고 <b>지시 문구 복사</b>를 누르면 방 이름까지 붙어서 복사돼요.</p>`;
+    log.innerHTML = `<p class="empty"><b>${esc(roomTag(chatAgent))} 방</b>에 남긴 지시가 아직 없어요.<br>아래에 적고 <b>지시 문구 복사</b> 버튼을 누르면 방 이름까지 붙어서 복사돼요.</p>`;
     return;
   }
   log.innerHTML = items.map(m => {
