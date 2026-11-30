@@ -347,6 +347,13 @@ body.drawer-open{overflow:hidden}
 .pick button:active{transform:scale(.97)}
 .pick button[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,transparent);
   background:color-mix(in srgb,var(--c) 20%,var(--chip));box-shadow:0 10px 18px -16px var(--c)}
+.pick button em{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;
+  background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+.roomwarn{margin:-2px 0 0;padding:7px 10px;border-radius:10px;font-size:11px;line-height:1.5;color:var(--muted);
+  border:1px dashed var(--line);background:color-mix(in srgb,var(--muted) 7%,transparent)}
+.roomwarn[hidden]{display:none}
+.roomwarn b{color:var(--ink);font-weight:800}
+.crew-card .st.dim i{background:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 20%,transparent)}
 
 /* 대화 기록 */
 .clog{flex:1 1 auto;min-height:104px;display:flex;flex-direction:column;gap:8px;overflow:auto;
@@ -484,7 +491,7 @@ body.drawer-open{overflow:hidden}
       <span class="logo" aria-hidden="true"><img src="assets/penguins/pickle.png" alt=""></span>
       <div style="min-width:0">
         <h1>진경's AI 오피스</h1>
-        <p class="sub"><b>요원 6명</b>이 오늘을 굴러가게 해요 · <span id="clock">—</span></p>
+        <p class="sub"><b>가동 2 · 준비 4</b> · 요원 6명 · <span id="clock">—</span></p>
       </div>
     </div>
     <div class="ctrls">
@@ -517,23 +524,23 @@ body.drawer-open{overflow:hidden}
         <span class="zone" style="left:14%;top:23%"><i style="background:var(--accent)"></i>회의실</span>
         <span class="zone" style="left:46%;top:16%"><i style="background:var(--accent2)"></i>작업 데스크 존</span>
         <span class="zone" style="left:80%;top:24%"><i style="background:var(--accent)"></i>라운지 카페</span>
-        <button class="actor" data-agent="trend" aria-pressed="false" style="--x:60.4%;--y:47.8%;--w:11.2%;--c:#F09A4E;--d:2.4s" aria-label="트렌드, 시황 · 리서치 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/trend.png" alt="" decoding="async"><span class="tag"><i></i>트렌드</span><span class="bubble" data-bubble="trend">오늘 시황 정리해뒀어요</span><span class="bubble" data-bubble="trend">KB 모닝코멘트 요약 끝!</span><span class="bubble" data-bubble="trend">환율 흐름도 같이 볼까요?</span></button>
-        <button class="actor" data-agent="tutor" aria-pressed="false" style="--x:48.6%;--y:55.3%;--w:12.0%;--c:#F08265;--d:1.6s" aria-label="튜터, 한국어 · 인바운드 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/tutor.png" alt="" decoding="async"><span class="tag"><i></i>튜터</span><span class="bubble" data-bubble="tutor">관통사는 영어부터 가요</span><span class="bubble" data-bubble="tutor">12월 체험 상품 컨셉 골라요</span><span class="bubble" data-bubble="tutor">12/9 강의 질문 리스트 준비했어요</span></button>
-        <button class="actor" data-agent="career" aria-pressed="false" style="--x:24.2%;--y:59.2%;--w:11.0%;--c:#8B6BE0;--d:3.2s" aria-label="커리어, 진학 · 이직 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/career.png" alt="" decoding="async"><span class="tag"><i></i>커리어</span><span class="bubble" data-bubble="career">12/5 면접 준비 시작해요!</span><span class="bubble" data-bubble="career">에르메스는 12/6 마감이에요</span><span class="bubble" data-bubble="career">공고는 제가 걸러서 드릴게요</span></button>
-        <button class="actor" data-agent="gonggong" aria-pressed="false" style="--x:77.4%;--y:64.4%;--w:11.0%;--c:#71A9D6;--d:4.0s" aria-label="공공이, 블로그 · 글로벌 창구 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/gonggong.png" alt="" decoding="async"><span class="tag"><i></i>공공이</span><span class="bubble" data-bubble="gonggong">오늘 글 소재 골라뒀어요</span><span class="bubble" data-bubble="gonggong">X·Threads 반응 살펴볼까요?</span><span class="bubble" data-bubble="gonggong">임시저장 초안 다섯 편 대기 중</span></button>
-        <button class="actor" data-agent="money" aria-pressed="false" style="--x:59.9%;--y:66.9%;--w:12.0%;--c:#4FBF9B;--d:0.8s" aria-label="머니, 1억 가계부 · 자산 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/money.png" alt="" decoding="async"><span class="tag"><i></i>머니</span><span class="bubble" data-bubble="money">이번 달 생활비 같이 볼까요?</span><span class="bubble" data-bubble="money">숨은 돈·구독 정리도 챙겨요</span><span class="bubble" data-bubble="money">1억까지 남은 거리 계산해뒀어요</span></button>
-        <button class="actor" data-agent="pickle" aria-pressed="false" style="--x:47.6%;--y:73.0%;--w:12.5%;--c:#F5C13B;--d:0.0s" aria-label="피클, 총괄 비서 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/pickle.png" alt="" decoding="async"><span class="tag"><i></i>피클</span><span class="bubble" data-bubble="pickle">서울대 메일 발송 끝! 전형료만 남았어요</span><span class="bubble" data-bubble="pickle">오늘 브리핑 확인해 주세요!</span><span class="bubble" data-bubble="pickle">내일 10시 알람 걸어뒀어요</span></button>
+        <button class="actor" data-agent="trend" aria-pressed="false" style="--x:60.4%;--y:47.8%;--w:11.2%;--c:#F09A4E;--d:2.4s" aria-label="트렌드, 시장·트렌드 조사 · 준비 중 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/trend.png" alt="" decoding="async"><span class="tag"><i></i>트렌드</span><span class="bubble" data-bubble="trend">아직 준비 중이에요</span><span class="bubble" data-bubble="trend">조사는 피클이 처리해요</span><span class="bubble" data-bubble="trend">트렌드 허브는 열람 가능해요</span></button>
+        <button class="actor" data-agent="tutor" aria-pressed="false" style="--x:48.6%;--y:55.3%;--w:12.0%;--c:#F08265;--d:1.6s" aria-label="튜터, 외국인 한국어 튜터 · 인바운드 투어 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/tutor.png" alt="" decoding="async"><span class="tag"><i></i>튜터</span><span class="bubble" data-bubble="tutor">아직 준비 중이에요</span><span class="bubble" data-bubble="tutor">한국어 수업 일은 피클이 봐요</span><span class="bubble" data-bubble="tutor">준비되면 알려드릴게요</span></button>
+        <button class="actor" data-agent="career" aria-pressed="false" style="--x:24.2%;--y:59.2%;--w:11.0%;--c:#8B6BE0;--d:3.2s" aria-label="커리어, 커리어 정리 · #커리어 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/career.png" alt="" decoding="async"><span class="tag"><i></i>커리어</span><span class="bubble" data-bubble="career">커리어 고민 같이 정리해요</span><span class="bubble" data-bubble="career">로드맵 초안 잡아불까요?</span><span class="bubble" data-bubble="career">회사 자료는 안 봐요</span></button>
+        <button class="actor" data-agent="gonggong" aria-pressed="false" style="--x:77.4%;--y:64.4%;--w:11.0%;--c:#71A9D6;--d:4.0s" aria-label="공공이, 공공 캐릭터 · 숏폼 · 준비 중 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/gonggong.png" alt="" decoding="async"><span class="tag"><i></i>공공이</span><span class="bubble" data-bubble="gonggong">아직 준비 중이에요</span><span class="bubble" data-bubble="gonggong">공공이 일은 피클이 봐요</span><span class="bubble" data-bubble="gonggong">순폼 아이디어 준비할게요</span></button>
+        <button class="actor" data-agent="money" aria-pressed="false" style="--x:59.9%;--y:66.9%;--w:12.0%;--c:#4FBF9B;--d:0.8s" aria-label="머니, 지출·계획 정리 · 준비 중 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/money.png" alt="" decoding="async"><span class="tag"><i></i>머니</span><span class="bubble" data-bubble="money">아직 준비 중이에요</span><span class="bubble" data-bubble="money">지출 정리는 피클이 봐요</span><span class="bubble" data-bubble="money">자산 페이지는 안 읽어요</span></button>
+        <button class="actor" data-agent="pickle" aria-pressed="false" style="--x:47.6%;--y:73.0%;--w:12.5%;--c:#F5C13B;--d:0.0s" aria-label="피클, 총괄 비서 · #내사업 상세 보기"><span class="seat" aria-hidden="true"></span><img src="assets/penguins/pickle.png" alt="" decoding="async"><span class="tag"><i></i>피클</span><span class="bubble" data-bubble="pickle">접수함 확인해 둘까요?</span><span class="bubble" data-bubble="pickle">조사는 제가 정리해서 올려요</span><span class="bubble" data-bubble="pickle">승인 없이는 실행 안 해요</span></button>
       </div>
     </section>
 
     <p class="strip">
       <span class="dot" aria-hidden="true"></span><b>오피스 가동 중</b>
-      <span class="sep">·</span> 요원 6명 <span class="sep">·</span> 지금 <b id="clock2">—</b>
+      <span class="sep">·</span> 요원 6명 (가동 2 · 준비 4) <span class="sep">·</span> 지금 <b id="clock2">—</b>
       <span class="sep">·</span> 펭귄을 누르면 상세 카드가 열려요
     </p>
 
     <section class="crew" aria-label="요원 6명">
-      <button class="crew-card" data-agent="pickle" style="--c:#F5C13B" aria-label="피클 상세 보기"><span class="av"><img src="assets/penguins/pickle.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>피클</b><em>총괄 비서</em></span><span class="st"><i></i>가동 중</span></button><button class="crew-card" data-agent="money" style="--c:#4FBF9B" aria-label="머니 상세 보기"><span class="av"><img src="assets/penguins/money.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>머니</b><em>1억 가계부 · 자산</em></span><span class="st"><i></i>집계 중</span></button><button class="crew-card" data-agent="tutor" style="--c:#F08265" aria-label="튜터 상세 보기"><span class="av"><img src="assets/penguins/tutor.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>튜터</b><em>한국어 · 인바운드</em></span><span class="st"><i></i>준비 중</span></button><button class="crew-card" data-agent="trend" style="--c:#F09A4E" aria-label="트렌드 상세 보기"><span class="av"><img src="assets/penguins/trend.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>트렌드</b><em>시황 · 리서치</em></span><span class="st"><i></i>출근 완료</span></button><button class="crew-card" data-agent="career" style="--c:#8B6BE0" aria-label="커리어 상세 보기"><span class="av"><img src="assets/penguins/career.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>커리어</b><em>진학 · 이직</em></span><span class="st"><i></i>면접 대기</span></button><button class="crew-card" data-agent="gonggong" style="--c:#71A9D6" aria-label="공공이 상세 보기"><span class="av"><img src="assets/penguins/gonggong.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>공공이</b><em>블로그 · 글로벌 창구</em></span><span class="st"><i></i>연재 중</span></button>
+      <button class="crew-card" data-agent="pickle" style="--c:#F5C13B" aria-label="피클 상세 보기"><span class="av"><img src="assets/penguins/pickle.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>피클</b><em>총괄 비서 · #내사업</em></span><span class="st"><i></i>가동 중</span></button><button class="crew-card" data-agent="money" style="--c:#4FBF9B" aria-label="머니 상세 보기"><span class="av"><img src="assets/penguins/money.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>머니</b><em>지출·계획 · 준비 중</em></span><span class="st dim"><i></i>준비 중</span></button><button class="crew-card" data-agent="tutor" style="--c:#F08265" aria-label="튜터 상세 보기"><span class="av"><img src="assets/penguins/tutor.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>튜터</b><em>한국어 튜터 · 인바운드</em></span><span class="st dim"><i></i>준비 중</span></button><button class="crew-card" data-agent="trend" style="--c:#F09A4E" aria-label="트렌드 상세 보기"><span class="av"><img src="assets/penguins/trend.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>트렌드</b><em>시장·트렌드 조사</em></span><span class="st dim"><i></i>준비 중</span></button><button class="crew-card" data-agent="career" style="--c:#8B6BE0" aria-label="커리어 상세 보기"><span class="av"><img src="assets/penguins/career.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>커리어</b><em>커리어 · #커리어</em></span><span class="st"><i></i>가동 중</span></button><button class="crew-card" data-agent="gonggong" style="--c:#71A9D6" aria-label="공공이 상세 보기"><span class="av"><img src="assets/penguins/gonggong.png" alt="" decoding="async" loading="lazy"></span><span class="who"><b>공공이</b><em>공공 캐릭터 · 숏폼</em></span><span class="st dim"><i></i>준비 중</span></button>
     </section>
 
     <p class="foot">
@@ -594,6 +601,7 @@ body.drawer-open{overflow:hidden}
         </div>
       </div>
       <div class="pick" id="pick" role="group" aria-label="요원 방 선택"></div>
+      <p class="roomwarn" id="roomWarn" hidden></p>
       <div class="clog" id="clog" aria-live="polite"></div>
       <p class="roomline"><span class="roomtag" id="roomTag">[피클]</span> 방 이름이 문구 앞에 자동으로 붙어요</p>
       <label class="sr-only" for="chatInput">요원에게 보낼 지시</label>
@@ -630,7 +638,174 @@ body.drawer-open{overflow:hidden}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const AGENTS = [{"id": "pickle", "name": "피클", "role": "총괄 비서", "color": "#F5C13B", "status": "가동 중", "quote": "서울대 메일 발송 끝! 이제 전형료 5만 원만 챙기면 돼요.", "lines": ["오늘 아침 브리핑 발송 · 일정·메일 점검 완료", "서울대 지원서 17:11 발송 확인 → 12/3까지 전형료 5만 원", "수다모드·알람·리마인드까지 여기서 총괄"], "extra": "오늘 06:47 브리핑 · 내일 10:00 전형료 알람", "notionUrl": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "notionLabel": "📒 공유 보드 열기", "notionSub": "진경 × 피클 × 클로드 × ChatGPT", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "money", "name": "머니", "role": "1억 가계부 · 자산", "color": "#4FBF9B", "status": "집계 중", "quote": "이번 달 생활비랑 1억까지 남은 거리, 같이 볼까요?", "lines": ["머니북 1억 로드맵 · 이번 달 소비 분석", "CMA·카드 정리, 숨은 돈 회수 목록 관리", "잠금 페이지라 여기서는 숫자를 안 보여줘요"], "extra": "머니북은 6자리 비밀번호로 잠겨 있어요", "notionUrl": "https://app.notion.com/p/1-4199b60a909a81bd848ff2dd4afdd2aa", "notionLabel": "💰 1억 자산·예산 열기", "notionSub": "1억 자산·예산", "links": [{"href": "./moneybook.html", "label": "💰 머니북 1억 가계부"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "tutor", "name": "튜터", "role": "한국어 · 인바운드", "color": "#F08265", "status": "준비 중", "quote": "관통사는 영어부터, 12월엔 체험 상품 1개!", "lines": ["외국인 한국어 파일럿 · 관통사(영어) 2027-08 목표", "인바운드 투어 로드맵 Phase 1~4 정리", "12/9 무료강의 전까지 컨셉 1줄 + 질문 리스트"], "extra": "파일럿 컨셉 3안 중 선택 대기", "notionUrl": "https://app.notion.com/p/4249b60a909a818aba6dd7c5de888b63", "notionLabel": "🗺️ 인바운드 로드맵 열기", "notionSub": "인바운드 투어 파일럿 & 관통사 실행 로드맵", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "trend", "name": "트렌드", "role": "시황 · 리서치", "color": "#F09A4E", "status": "출근 완료", "quote": "평일 아침 KB 모닝코멘트, 쉽게 풀어서 드려요.", "lines": ["평일 아침 KB 모닝코멘트 요약 + 쉬운 해설", "노션 트렌드 허브에 매일 쌓는 중", "관심 키워드: 글로벌 숏폼 · K-뷰티 · 인바운드"], "extra": "평일 아침 자동 정리", "notionUrl": "https://app.notion.com/p/41b9b60a909a8146b4e5d28f5d1c4c34", "notionLabel": "🌐 트렌드 허브 열기", "notionSub": "국내·해외·방한외국인 트렌드 허브", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "career", "name": "커리어", "role": "진학 · 이직", "color": "#8B6BE0", "status": "면접 대기", "quote": "12/5 서울대 면접, 12/6 에르메스 마감이에요!", "lines": ["서울대 한국어교육 지도자과정 30기 · 서류 마감 완료", "12/5(토) 면접 → 발표 12/11", "에르메스 H-Navigator · 12/6 23:59 마감"], "extra": "면접 준비 자료는 로드맵에 있어요", "notionUrl": "https://app.notion.com/p/30-4219b60a909a813e9568c6853490054b", "notionLabel": "📝 서울대 지원서 열기", "notionSub": "한국어교육 지도자과정 30기 · 면접 12/5", "links": [{"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "gonggong", "name": "공공이", "role": "블로그 · 글로벌 창구", "color": "#71A9D6", "status": "연재 중", "quote": "오늘도 뒤뚱, 공공이 — 오늘 글 소재 골라 둘까요?", "lines": ["네이버 블로그 '오늘도 뒤뚱, 공공이' 운영", "X·Threads 한국 추천 콘텐츠 창구 (초안까지)", "사람 냄새 나는 일상 + 공공이 캐릭터"], "extra": "블로그 · X · Threads 초안 담당", "notionUrl": "https://app.notion.com/p/41c9b60a909a818b8b8af050c4ba0fc5", "notionLabel": "✍️ 글감 창고 열기", "notionSub": "네이버 블로그 주제 & 글감 창고", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}];
+const AGENTS = [
+  {
+    "id": "pickle",
+    "name": "피클",
+    "role": "총괄 비서 · #내사업",
+    "color": "#F5C13B",
+    "status": "가동 중",
+    "quote": "접수함 확인부터 조사·초안까지, 제가 정리해서 올려요.",
+    "lines": [
+      "📥 비서실 업무 접수함 확인 · 업무 정리",
+      "조사·초안 작성, 진행 상황 요약(Discord는 요약+링크만)",
+      "승인 없이는 발송·결제·삭제·게시하지 않아요"
+    ],
+    "extra": "#내사업 · 크리에이터·공공 캐릭터·인바운드 컨시어지 조사와 초안",
+    "notionUrl": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+    "notionLabel": "📒 공유 보드 열기",
+    "notionSub": "진경 × 피클 × 클로드 × ChatGPT",
+    "links": [
+      {
+        "href": "./index.html",
+        "label": "🏠 진경 허브"
+      },
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      }
+    ]
+  },
+  {
+    "id": "money",
+    "name": "머니",
+    "role": "지출·계획 정리 · 준비 중",
+    "color": "#4FBF9B",
+    "status": "준비 중",
+    "quote": "아직 준비 중이에요. 지출·계획 정리는 피클이 대신 볼게요.",
+    "lines": [
+      "가동 전이에요 · 자산·예산 페이지는 읽지 않아요",
+      "준비되면 지출·계획 정리를 맡아요",
+      "지금 머니 관련 일은 피클이 #내사업에서 처리해요"
+    ],
+    "extra": "준비 중 · 호출하면 “준비 중이에요”로 답해요",
+    "notionUrl": "https://app.notion.com/p/1-4199b60a909a81bd848ff2dd4afdd2aa",
+    "notionLabel": "💰 1억 자산·예산 열기",
+    "notionSub": "1억 자산·예산",
+    "links": [
+      {
+        "href": "./moneybook.html",
+        "label": "💰 머니북 1억 가계부"
+      },
+      {
+        "href": "./roadmap.html",
+        "label": "🗺️ 비전보드 로드맵"
+      },
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      }
+    ]
+  },
+  {
+    "id": "tutor",
+    "name": "튜터",
+    "role": "외국인 한국어 튜터 · 인바운드 투어",
+    "color": "#F08265",
+    "status": "준비 중",
+    "quote": "아직 준비 중이에요. 한국어 수업·인바운드 투어 일은 피클이 대신 볼게요.",
+    "lines": [
+      "가동 전이에요 · 학습 계획·복습 도우미로 준비 중",
+      "맡을 일: 외국인 한국어 튜터 · 인바운드 투어 사업",
+      "지금 관련 일은 피클이 #내사업에서 처리해요"
+    ],
+    "extra": "준비 중 · 호출하면 “준비 중이에요”로 답해요",
+    "notionUrl": "https://app.notion.com/p/4249b60a909a818aba6dd7c5de888b63",
+    "notionLabel": "🗺️ 인바운드 로드맵 열기",
+    "notionSub": "인바운드 투어 파일럿 & 관통사 실행 로드맵",
+    "links": [
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      },
+      {
+        "href": "./roadmap.html",
+        "label": "🗺️ 비전보드 로드맵"
+      }
+    ]
+  },
+  {
+    "id": "trend",
+    "name": "트렌드",
+    "role": "시장·트렌드 조사 · 준비 중",
+    "color": "#F09A4E",
+    "status": "준비 중",
+    "quote": "아직 준비 중이에요. 조사는 지금 피클이 처리해요.",
+    "lines": [
+      "가동 전이에요 · 시장·트렌드 조사 담당으로 준비 중",
+      "지금 조사·시황 정리는 피클이 #내사업에서 처리해요",
+      "노션 트렌드 허브는 그대로 열람할 수 있어요"
+    ],
+    "extra": "준비 중 · 호출하면 “준비 중이에요”로 답해요",
+    "notionUrl": "https://app.notion.com/p/41b9b60a909a8146b4e5d28f5d1c4c34",
+    "notionLabel": "🌐 트렌드 허브 열기",
+    "notionSub": "국내·해외·방한외국인 트렌드 허브",
+    "links": [
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      },
+      {
+        "href": "./roadmap.html",
+        "label": "🗺️ 비전보드 로드맵"
+      }
+    ]
+  },
+  {
+    "id": "career",
+    "name": "커리어",
+    "role": "커리어 정리 · #커리어",
+    "color": "#8B6BE0",
+    "status": "가동 중",
+    "quote": "이직·성장 방향, 같이 정리해 볼까요?",
+    "lines": [
+      "개인 커리어 고민 · 방향 정리",
+      "로드맵 업데이트 초안",
+      "회사(CJ) 자료는 다루지 않아요 · 지원·연락은 초안까지만"
+    ],
+    "extra": "#커리어 · 회사 밖 개인 커리어만",
+    "notionUrl": "https://app.notion.com/p/30-4219b60a909a813e9568c6853490054b",
+    "notionLabel": "📝 서울대 지원서 열기",
+    "notionSub": "한국어교육 지도자과정 30기 · 면접 12/5",
+    "links": [
+      {
+        "href": "./roadmap.html",
+        "label": "🗺️ 비전보드 로드맵"
+      },
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      }
+    ]
+  },
+  {
+    "id": "gonggong",
+    "name": "공공이",
+    "role": "공공 캐릭터 · 숏폼 · 준비 중",
+    "color": "#71A9D6",
+    "status": "준비 중",
+    "quote": "아직 준비 중이에요. 공공이 관련 일은 피클이 #내사업에서 봐요.",
+    "lines": [
+      "가동 전이에요 · 공공 캐릭터 기획·숏폼 아이디어 담당 예정",
+      "지금 공공이 관련 일은 피클이 처리해요",
+      "노션 글감 창고는 그대로 열람할 수 있어요"
+    ],
+    "extra": "준비 중 · 호출하면 “준비 중이에요”로 답해요",
+    "notionUrl": "https://app.notion.com/p/41c9b60a909a818b8b8af050c4ba0fc5",
+    "notionLabel": "✍️ 글감 창고 열기",
+    "notionSub": "네이버 블로그 주제 & 글감 창고",
+    "links": [
+      {
+        "href": "./index.html",
+        "label": "🏠 진경 허브"
+      },
+      {
+        "href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8",
+        "label": "📋 노션 공유 보드"
+      }
+    ]
+  }
+];
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 
@@ -769,14 +944,14 @@ const CMD = {
     '이번 주 환율·금리 흐름 요약해줘'
   ]
 };
-/* 승인 대기함 카드 모양을 보여 주는 샘플(가짜 데이터) */
+/* 승인 대기함 카드 모양을 보여 주는 샘플(가짜 데이터, 실제 업무 아님) */
 const DEMO_AP = [
-  { agent: 'career', kind: '결제', title: '서울대 전형료 50,000원 납부',
-    detail: '한국어교육 지도자과정 30기 · 납부 링크를 열어 결제하는 단계',
-    meta: [{ k: '금액', v: '50,000원' }, { k: '기한', v: '12/3' }] },
-  { agent: 'career', kind: '외부 제출', title: '에르메스 H-Navigator 지원서 제출',
-    detail: '지원서 최종 확인 후 제출 · 한 번 내면 되돌릴 수 없어요',
-    meta: [{ k: '기한', v: '12/6 23:59' }] }
+  { agent: 'pickle', kind: '결제', title: '샘플 결제 요청 · 온라인 강의 12,000원',
+    detail: '샘플 화면이에요 · 결제 전에 진경 님 승인을 받는 흐름을 보여 줍니다',
+    meta: [{ k: '금액', v: '12,000원' }, { k: '기한', v: '오늘' }] },
+  { agent: 'career', kind: '외부 발송', title: '샘플 메일 초안 발송 요청',
+    detail: '샘플 화면이에요 · 초안을 확인한 뒤 보낼지 정합니다',
+    meta: [{ k: '보내는 곳', v: '예시 기관' }, { k: '상태', v: '확인대기' }] }
 ];
 
 function esc(s) {
@@ -853,13 +1028,23 @@ try { chat = JSON.parse(localStorage.getItem(CHAT_KEY) || '{}') || {}; } catch (
 function saveChat() { try { localStorage.setItem(CHAT_KEY, JSON.stringify(chat)); } catch (e) {} }
 function renderPick() {
   $('#pick').innerHTML = AGENTS.map(a =>
-    `<button type="button" data-agent="${a.id}" style="--c:${a.color}" aria-pressed="${a.id === chatAgent}">` +
-    `<img src="assets/penguins/${a.id}.png" alt=""><span>${esc(a.name)}</span></button>`
+    `<button type="button" data-agent="${a.id}" style="--c:${a.color}" aria-pressed="${a.id === chatAgent}" aria-label="${esc(a.name)} · ${esc(a.status)}">` +
+    `<img src="assets/penguins/${a.id}.png" alt=""><span>${esc(a.name)}</span>` +
+    (a.status === '가동 중' ? '' : '<em>준비</em>') + '</button>'
   ).join('');
 }
 function renderRoomTag() {
+  const a = agentOf(chatAgent);
   const el = $('#roomTag');
   if (el) el.textContent = roomTag(chatAgent);
+  const warn = $('#roomWarn');
+  if (warn) {
+    const off = a.status !== '가동 중';
+    warn.hidden = !off;
+    warn.innerHTML = off
+      ? `<b>${esc(a.name)}</b>는 아직 준비 중인 방이에요 · 이 일은 <b>피클(#내사업)</b>이 대신 봐요.`
+      : '';
+  }
 }
 function renderQuick() {
   const list = CMD[chatAgent] || [];
