@@ -333,9 +333,9 @@ body.drawer-open{overflow:hidden}
   background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .bstate .bd{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--accent2);
   box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent)}
-.bstate b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px}
-.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
-.bstate p b{color:var(--ink);font-weight:800}
+.bstate>div>b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px}
+.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.bstate p b{display:inline;font-size:inherit;letter-spacing:normal;color:var(--ink);font-weight:800}
 
 /* 요원 선택 */
 .pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0 3px;margin:0 -2px}
@@ -395,12 +395,13 @@ body.drawer-open{overflow:hidden}
 .hint b{color:var(--ink);font-weight:800}
 
 /* 샘플 표시 */
-.ap-sample{display:flex;gap:8px;align-items:flex-start;margin:0;padding:9px 11px;border-radius:12px;
+.dw-body>.btn{flex:0 0 auto}
+.ap-sample{display:block;margin:0;padding:9px 11px;border-radius:12px;
   font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all;
   border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
   background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.ap-sample span{flex:0 0 auto;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:850;
-  letter-spacing:.02em;color:#fff;background:var(--accent)}
+.ap-sample>span{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:850;letter-spacing:.02em;color:#fff;background:var(--accent)}
 .ap-sample b{color:var(--ink);font-weight:800}
 
 /* 승인 대기함 */
