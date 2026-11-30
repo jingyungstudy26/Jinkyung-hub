@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FBF3E8">
+<meta name="theme-color" content="#f7f1e7">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="진경's AI 오피스">
 <meta name="description" content="진경 님의 프로젝트를 맡은 요원 6명이 있는 인터랙티브 AI 오피스">
 <title>진경's AI 오피스</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' font-size='72'%3E🐧%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/penguins/pickle.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-office-192.png">
+<link rel="apple-touch-icon" href="assets/icon-office-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/icon-office-192.png">
+<meta name="application-name" content="AI 오피스">
 <style>
 html[data-skin="clay"]{
   --page1:#FBF3E8;--page2:#F1E0CB;--ink:#3E2F24;--muted:#8C7768;--line:rgba(94,64,38,.14);
@@ -215,6 +220,25 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
 .sh-links a:active{transform:scale(.97)}
 .sh-note{margin:14px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
 
+/* 노션 바로가기 */
+.btn-notion{display:flex;align-items:center;gap:11px;margin-top:14px;padding:11px 13px;border-radius:16px;
+  text-decoration:none;color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 36%,var(--line));
+  background:linear-gradient(120deg,color-mix(in srgb,var(--c) 17%,var(--panelSolid)),color-mix(in srgb,var(--c) 5%,var(--panelSolid)));
+  box-shadow:0 14px 26px -24px color-mix(in srgb,var(--c) 80%,transparent);
+  transition:transform .16s,border-color .2s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn-notion[hidden]{display:none}
+.btn-notion:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 62%,transparent);
+  box-shadow:0 20px 32px -24px color-mix(in srgb,var(--c) 70%,transparent)}
+.btn-notion:active{transform:scale(.985)}
+.btn-notion:focus-visible{outline:2px solid color-mix(in srgb,var(--c) 70%,transparent);outline-offset:3px}
+.btn-notion .nb-badge{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--ink);color:var(--panelSolid);font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:700;line-height:1;
+  box-shadow:0 10px 18px -12px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn-notion .nb-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.btn-notion .nb-body b{font-size:13.5px;font-weight:800;letter-spacing:-.25px;word-break:keep-all}
+.btn-notion .nb-body em{font-size:10.5px;font-style:normal;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-notion .nb-go{flex:0 0 auto;font-size:14px;font-weight:850;color:color-mix(in srgb,var(--c) 72%,var(--ink))}
+
 .foot{margin:18px 2px 0;font-size:11px;line-height:1.6;color:var(--muted);text-align:center}
 
 /* ---------- 데스크톱: 무대 + 요원 사이드 ---------- */
@@ -317,7 +341,8 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
 
     <p class="foot">
       펭귄 요원 6명은 진경 님의 실제 프로젝트를 맡고 있어요 · 잠금 페이지(머니북·로드맵)는 각자 비밀번호로 열려요<br>
-      지금은 상태 보드예요. 요원과 직접 대화하는 기능은 다음 버전에서 붙일게요.
+      지금은 상태 보드예요. 요원과 직접 대화하는 기능은 다음 버전에서 붙일게요.<br>
+      휴대폰에서는 크롬 메뉴 <b>앱 설치</b>(또는 홈 화면에 추가)로 두면 앱처럼 열려요.
     </p>
   </main>
 </div>
@@ -339,12 +364,17 @@ h1{margin:0;font-size:17.5px;letter-spacing:-.5px;font-weight:850;white-space:no
     <ul class="sh-list" id="shList"></ul>
     <h3 class="sh-h3">바로가기</h3>
     <div class="sh-links" id="shLinks"></div>
+    <a class="btn-notion" id="shNotion" href="#" target="_blank" rel="noopener" hidden>
+      <span class="nb-badge" aria-hidden="true">N</span>
+      <span class="nb-body"><b id="shNotionLabel">노션 페이지 열기</b><em id="shNotionSub">Notion에서 이어서 보기</em></span>
+      <span class="nb-go" aria-hidden="true">↗</span>
+    </a>
     <p class="sh-note" id="shNote"></p>
   </div>
 </div>
 
 <script>
-const AGENTS = [{"id": "pickle", "name": "피클", "role": "총괄 비서", "color": "#F5C13B", "status": "가동 중", "quote": "서울대 메일 발송 끝! 이제 전형료 5만 원만 챙기면 돼요.", "lines": ["오늘 아침 브리핑 발송 · 일정·메일 점검 완료", "서울대 지원서 17:11 발송 확인 → 12/3까지 전형료 5만 원", "수다모드·알람·리마인드까지 여기서 총괄"], "extra": "오늘 06:47 브리핑 · 내일 10:00 전형료 알람", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "money", "name": "머니", "role": "1억 가계부 · 자산", "color": "#4FBF9B", "status": "집계 중", "quote": "이번 달 생활비랑 1억까지 남은 거리, 같이 볼까요?", "lines": ["머니북 1억 로드맵 · 이번 달 소비 분석", "CMA·카드 정리, 숨은 돈 회수 목록 관리", "잠금 페이지라 여기서는 숫자를 안 보여줘요"], "extra": "머니북은 6자리 비밀번호로 잠겨 있어요", "links": [{"href": "./moneybook.html", "label": "💰 머니북 1억 가계부"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "tutor", "name": "튜터", "role": "한국어 · 인바운드", "color": "#F08265", "status": "준비 중", "quote": "관통사는 영어부터, 12월엔 체험 상품 1개!", "lines": ["외국인 한국어 파일럿 · 관통사(영어) 2027-08 목표", "인바운드 투어 로드맵 Phase 1~4 정리", "12/9 무료강의 전까지 컨셉 1줄 + 질문 리스트"], "extra": "파일럿 컨셉 3안 중 선택 대기", "links": [{"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "trend", "name": "트렌드", "role": "시황 · 리서치", "color": "#F09A4E", "status": "출근 완료", "quote": "평일 아침 KB 모닝코멘트, 쉽게 풀어서 드려요.", "lines": ["평일 아침 KB 모닝코멘트 요약 + 쉬운 해설", "노션 트렌드 허브에 매일 쌓는 중", "관심 키워드: 글로벌 숏폼 · K-뷰티 · 인바운드"], "extra": "평일 아침 자동 정리", "links": [{"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "career", "name": "커리어", "role": "진학 · 이직", "color": "#8B6BE0", "status": "면접 대기", "quote": "12/5 서울대 면접, 12/6 에르메스 마감이에요!", "lines": ["서울대 한국어교육 지도자과정 30기 · 서류 마감 완료", "12/5(토) 면접 → 발표 12/11", "에르메스 H-Navigator · 12/6 23:59 마감"], "extra": "면접 준비 자료는 로드맵에 있어요", "links": [{"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "gonggong", "name": "공공이", "role": "블로그 · 글로벌 창구", "color": "#71A9D6", "status": "연재 중", "quote": "오늘도 뒤뚱, 공공이 — 오늘 글 소재 골라 둘까요?", "lines": ["네이버 블로그 '오늘도 뒤뚱, 공공이' 운영", "X·Threads 한국 추천 콘텐츠 창구 (초안까지)", "사람 냄새 나는 일상 + 공공이 캐릭터"], "extra": "블로그 · X · Threads 초안 담당", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}];
+const AGENTS = [{"id": "pickle", "name": "피클", "role": "총괄 비서", "color": "#F5C13B", "status": "가동 중", "quote": "서울대 메일 발송 끝! 이제 전형료 5만 원만 챙기면 돼요.", "lines": ["오늘 아침 브리핑 발송 · 일정·메일 점검 완료", "서울대 지원서 17:11 발송 확인 → 12/3까지 전형료 5만 원", "수다모드·알람·리마인드까지 여기서 총괄"], "extra": "오늘 06:47 브리핑 · 내일 10:00 전형료 알람", "notionUrl": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "notionLabel": "📒 공유 보드 열기", "notionSub": "진경 × 피클 × 클로드 × ChatGPT", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "money", "name": "머니", "role": "1억 가계부 · 자산", "color": "#4FBF9B", "status": "집계 중", "quote": "이번 달 생활비랑 1억까지 남은 거리, 같이 볼까요?", "lines": ["머니북 1억 로드맵 · 이번 달 소비 분석", "CMA·카드 정리, 숨은 돈 회수 목록 관리", "잠금 페이지라 여기서는 숫자를 안 보여줘요"], "extra": "머니북은 6자리 비밀번호로 잠겨 있어요", "notionUrl": "https://app.notion.com/p/1-4199b60a909a81bd848ff2dd4afdd2aa", "notionLabel": "💰 1억 자산·예산 열기", "notionSub": "1억 자산·예산", "links": [{"href": "./moneybook.html", "label": "💰 머니북 1억 가계부"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "tutor", "name": "튜터", "role": "한국어 · 인바운드", "color": "#F08265", "status": "준비 중", "quote": "관통사는 영어부터, 12월엔 체험 상품 1개!", "lines": ["외국인 한국어 파일럿 · 관통사(영어) 2027-08 목표", "인바운드 투어 로드맵 Phase 1~4 정리", "12/9 무료강의 전까지 컨셉 1줄 + 질문 리스트"], "extra": "파일럿 컨셉 3안 중 선택 대기", "notionUrl": "https://app.notion.com/p/4249b60a909a818aba6dd7c5de888b63", "notionLabel": "🗺️ 인바운드 로드맵 열기", "notionSub": "인바운드 투어 파일럿 & 관통사 실행 로드맵", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "trend", "name": "트렌드", "role": "시황 · 리서치", "color": "#F09A4E", "status": "출근 완료", "quote": "평일 아침 KB 모닝코멘트, 쉽게 풀어서 드려요.", "lines": ["평일 아침 KB 모닝코멘트 요약 + 쉬운 해설", "노션 트렌드 허브에 매일 쌓는 중", "관심 키워드: 글로벌 숏폼 · K-뷰티 · 인바운드"], "extra": "평일 아침 자동 정리", "notionUrl": "https://app.notion.com/p/41b9b60a909a8146b4e5d28f5d1c4c34", "notionLabel": "🌐 트렌드 허브 열기", "notionSub": "국내·해외·방한외국인 트렌드 허브", "links": [{"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}, {"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}]}, {"id": "career", "name": "커리어", "role": "진학 · 이직", "color": "#8B6BE0", "status": "면접 대기", "quote": "12/5 서울대 면접, 12/6 에르메스 마감이에요!", "lines": ["서울대 한국어교육 지도자과정 30기 · 서류 마감 완료", "12/5(토) 면접 → 발표 12/11", "에르메스 H-Navigator · 12/6 23:59 마감"], "extra": "면접 준비 자료는 로드맵에 있어요", "notionUrl": "https://app.notion.com/p/30-4219b60a909a813e9568c6853490054b", "notionLabel": "📝 서울대 지원서 열기", "notionSub": "한국어교육 지도자과정 30기 · 면접 12/5", "links": [{"href": "./roadmap.html", "label": "🗺️ 비전보드 로드맵"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}, {"id": "gonggong", "name": "공공이", "role": "블로그 · 글로벌 창구", "color": "#71A9D6", "status": "연재 중", "quote": "오늘도 뒤뚱, 공공이 — 오늘 글 소재 골라 둘까요?", "lines": ["네이버 블로그 '오늘도 뒤뚱, 공공이' 운영", "X·Threads 한국 추천 콘텐츠 창구 (초안까지)", "사람 냄새 나는 일상 + 공공이 캐릭터"], "extra": "블로그 · X · Threads 초안 담당", "notionUrl": "https://app.notion.com/p/41c9b60a909a818b8b8af050c4ba0fc5", "notionLabel": "✍️ 글감 창고 열기", "notionSub": "네이버 블로그 주제 & 글감 창고", "links": [{"href": "./index.html", "label": "🏠 진경 허브"}, {"href": "https://app.notion.com/p/ChatGPT-7f3566925c14418a9dfe26305d16f1a8", "label": "📋 노션 공유 보드"}]}];
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 
@@ -427,6 +457,14 @@ function openSheet(id) {
     `<a class="${i === 0 ? 'primary' : ''}" href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l.label} <span aria-hidden="true">→</span></a>`
   ).join('');
   $('#shNote').textContent = a.extra;
+  const nb = $('#shNotion');
+  if (a.notionUrl) {
+    nb.href = a.notionUrl;
+    nb.setAttribute('aria-label', a.name + ' 노션: ' + a.notionLabel.replace(/^[^\w가-힣]+/, ''));
+    $('#shNotionLabel').textContent = a.notionLabel;
+    $('#shNotionSub').textContent = a.notionSub || 'Notion에서 이어서 보기';
+    nb.hidden = false;
+  } else { nb.hidden = true; }
   lastFocus = document.activeElement;
   sheet.hidden = false;
   requestAnimationFrame(() => sheet.classList.add('on'));
@@ -443,6 +481,14 @@ $$('.actor,.crew-card').forEach(el => el.addEventListener('click', () => openShe
 $$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
+</script>
+<script>
+/* PWA: 홈 화면 앱으로 설치·오프라인 열람 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
