@@ -492,7 +492,7 @@ body.drawer-open{overflow:hidden}
       <span class="logo" aria-hidden="true"><img src="assets/penguins/pickle.png" alt=""></span>
       <div style="min-width:0">
         <h1>진경's AI 오피스</h1>
-        <p class="sub"><b>가동 2 · 준비 4</b> · 요원 6명 · <span id="clock">—</span></p>
+        <p class="sub"><b>가동 2 · 준비 중 4</b> · 요원 6명 · <span id="clock">—</span></p>
       </div>
     </div>
     <div class="ctrls">
@@ -536,7 +536,7 @@ body.drawer-open{overflow:hidden}
 
     <p class="strip">
       <span class="dot" aria-hidden="true"></span><b>오피스 가동 중</b>
-      <span class="sep">·</span> 요원 6명 (가동 2 · 준비 4) <span class="sep">·</span> 지금 <b id="clock2">—</b>
+      <span class="sep">·</span> 요원 6명 (가동 2 · 준비 중 4) <span class="sep">·</span> 지금 <b id="clock2">—</b>
       <span class="sep">·</span> 펭귄을 누르면 상세 카드가 열려요
     </p>
 
@@ -1032,7 +1032,7 @@ function renderPick() {
   $('#pick').innerHTML = AGENTS.map(a =>
     `<button type="button" data-agent="${a.id}" style="--c:${a.color}" aria-pressed="${a.id === chatAgent}" aria-label="${esc(a.name)} · ${esc(a.status)}">` +
     `<img src="assets/penguins/${a.id}.png" alt=""><span>${esc(a.name)}</span>` +
-    (a.status === '가동 중' ? '' : '<em>준비</em>') + '</button>'
+    (a.status === '가동 중' ? '' : '<em>준비 중</em>') + '</button>'
   ).join('');
 }
 function renderRoomTag() {
