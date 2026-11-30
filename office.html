@@ -334,7 +334,7 @@ body.drawer-open{overflow:hidden}
 .bstate .bd{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--accent2);
   box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent)}
 .bstate>div>b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px}
-.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.bstate p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .bstate p b{display:inline;font-size:inherit;letter-spacing:normal;color:var(--ink);font-weight:800}
 
 /* 요원 선택 */
@@ -352,7 +352,7 @@ body.drawer-open{overflow:hidden}
 .clog{flex:1 1 auto;min-height:104px;display:flex;flex-direction:column;gap:8px;overflow:auto;
   padding:10px;border-radius:14px;border:1px solid var(--line);
   background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
-.clog .empty{margin:auto;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.clog .empty{margin:auto;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .clog .empty b{color:var(--ink)}
 .msg{align-self:flex-end;max-width:92%;padding:8px 11px;border-radius:14px 14px 4px 14px;
   background:color-mix(in srgb,var(--accent) 15%,var(--panelSolid));
@@ -391,13 +391,13 @@ body.drawer-open{overflow:hidden}
 .roomtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:850;
   color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));
   background:color-mix(in srgb,var(--accent) 14%,var(--chip))}
-.hint{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.hint{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted)}
 .hint b{color:var(--ink);font-weight:800}
 
 /* 샘플 표시 */
 .dw-body>.btn{flex:0 0 auto}
 .ap-sample{display:block;margin:0;padding:9px 11px;border-radius:12px;
-  font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all;
+  font-size:11px;line-height:1.6;color:var(--muted);
   border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
   background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .ap-sample>span{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:999px;
@@ -406,12 +406,12 @@ body.drawer-open{overflow:hidden}
 
 /* 승인 대기함 */
 .ap-guide{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
-.ap-guide li{position:relative;padding-left:27px;font-size:12px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.ap-guide li{position:relative;padding-left:27px;font-size:12px;line-height:1.5;color:var(--ink)}
 .ap-guide li b{font-weight:850}
 .ap-guide li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;
   width:18px;height:18px;border-radius:6px;display:grid;place-items:center;
   font-size:10.5px;font-weight:850;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
-.ap-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.ap-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .ap-note b{color:var(--ink);font-weight:800}
 .ap-note[hidden]{display:none}
 .ap-list{display:flex;flex-direction:column;gap:9px}
@@ -425,8 +425,8 @@ body.drawer-open{overflow:hidden}
   background:color-mix(in srgb,var(--c,#E8825E) 24%,transparent);color:var(--ink)}
 .ap-card .ap-demo{margin-left:auto;font-size:10px;font-weight:850;padding:2px 7px;border-radius:999px;
   border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);color:var(--muted)}
-.ap-card h4{margin:0;font-size:13px;font-weight:850;letter-spacing:-.25px;word-break:keep-all}
-.ap-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.ap-card h4{margin:0;font-size:13px;font-weight:850;letter-spacing:-.25px}
+.ap-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .ap-card .ap-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted)}
 .ap-card .ap-meta b{color:var(--ink);font-weight:850}
 .ap-card .ap-btns{display:flex;gap:6px;margin-top:1px}
@@ -448,7 +448,7 @@ body.drawer-open{overflow:hidden}
   background:color-mix(in srgb,#3EC48F 12%,transparent)}
 .sh-cmd .ic{flex:0 0 22px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
   background:color-mix(in srgb,var(--c) 26%,transparent);font-size:11px;font-weight:850}
-.sh-cmd .tx{flex:1 1 auto;word-break:keep-all}
+.sh-cmd .tx{flex:1 1 auto}
 .sh-chatlink{width:100%;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px;
   padding:11px 12px;border-radius:13px;cursor:pointer;
   border:1px dashed color-mix(in srgb,var(--accent) 52%,var(--line));
