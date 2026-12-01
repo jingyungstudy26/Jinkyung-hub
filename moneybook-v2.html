@@ -126,6 +126,34 @@
   .spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
   @keyframes sp{to{transform:rotate(360deg)}}
 
+  /* 잠금 옵션 · 체크박스 */
+  .chk{
+    display:flex;align-items:flex-start;gap:9px;margin:0 0 10px;padding:11px 12px;border-radius:12px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;
+    font-size:13px;font-weight:700;line-height:1.45;color:#DCE4EF;
+  }
+  .chk input[type=checkbox]{
+    flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#3B82F6;
+  }
+  .chk .s{display:block;margin-top:3px;font-size:11px;font-weight:600;line-height:1.5;color:var(--muted)}
+  input.pwin{font-size:15px;font-weight:700;letter-spacing:0;text-align:left;padding:12px 13px}
+  input.pwin::placeholder{font-size:13px;font-weight:600;letter-spacing:0}
+  #expLockBox{margin:0 0 4px}
+
+  /* 비밀번호 모달 */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(4,8,16,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .modal[hidden]{display:none}
+  .modalCard{
+    width:100%;max-width:400px;border-radius:18px;border:1px solid var(--line);background:#101A2B;
+    box-shadow:0 26px 70px -18px rgba(0,0,0,.92);padding:18px;
+  }
+  .modalCard h3{margin:0 0 7px;font-size:16px;font-weight:800;color:var(--ink)}
+  .modalCard .sub{margin:0 0 12px;font-size:12px;line-height:1.6}
+  .modalCard .row{margin-top:10px}
+
   /* 상태 배너 */
   .banner{
     display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;
@@ -389,13 +417,26 @@
       <p class="eyebrow">② 내보내기 / 가져오기</p>
       <h2>폰 저장소 백업</h2>
       <p class="sub">지금 폰에 저장된 머니북(기존 머니북 + 추가한 내역 + 메모)을 파일 하나로 내려받아요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 꼭 한 번 받아 두세요.</p>
+      <label class="chk" for="expLock">
+        <input type="checkbox" id="expLock">
+        <span>비밀번호로 잠그기 (AES-256-GCM)
+          <span class="s">체크하면 내보낼 파일을 비밀번호로 암호화해요. 비밀번호를 잊으면 되돌릴 수 없어요.</span>
+        </span>
+      </label>
+      <div id="expLockBox" hidden>
+        <label class="fld" for="expPw">백업 비밀번호 (8자 이상)</label>
+        <input type="password" id="expPw" class="pwin" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="백업 비밀번호">
+        <label class="fld" for="expPw2" style="margin-top:9px">한 번 더 (오타 확인)</label>
+        <input type="password" id="expPw2" class="pwin" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="같은 비밀번호">
+        <p class="hint">비밀번호는 이 브라우저 안에서만 쓰고 어디에도 저장하지 않아요. 잊으면 이 파일은 열 수 없으니 꼭 따로 적어 두세요.</p>
+      </div>
       <button class="btn" id="btnExport" type="button">내보내기 (.json)</button>
       <p class="msg ok" id="exportMsg" role="status" aria-live="polite"></p>
     </div>
 
     <div class="card">
       <h3>가져오기 (.json)</h3>
-      <p class="sub" style="margin-bottom:10px">내보낸 파일을 그대로 올리면 복원돼요. 지금 데이터가 있으면 어떻게 할지 골라 주세요.</p>
+      <p class="sub" style="margin-bottom:10px">내보낸 파일을 그대로 올리면 복원돼요. 비밀번호로 잠근 파일은 올린 뒤 비밀번호를 물어보고, 이 브라우저 안에서만 풀어요.</p>
       <label class="fld" for="importMode">지금 데이터가 있을 때</label>
       <select id="importMode">
         <option value="merge">병합 (중복은 건너뛰기)</option>
@@ -412,7 +453,10 @@
       <div class="kv"><span class="l">저장된 내역</span><span class="n" id="stRows">-</span></div>
       <div class="kv"><span class="l">메모</span><span class="n" id="stNotes">-</span></div>
       <div class="kv"><span class="l">브라우저 저장소 사용량</span><span class="n" id="stSize">-</span></div>
+      <div class="kv"><span class="l">영구 저장 보호</span><span class="n" id="stPersist">확인 중…</span></div>
       <p class="hint">모든 데이터는 <b>이 폰의 이 브라우저(localStorage)</b>에만 있어요. 서버로 보내지 않아요. 그래서 브라우저 기록·사이트 데이터를 지우면 함께 사라지니 백업을 받아 두세요.</p>
+      <p class="hint">브라우저가 허용하면 <b>영구 저장(persist)</b>으로 보호해 저장 공간이 부족할 때 자동 삭제되지 않게 해요. 홈화면에 앱으로 추가하면 허용될 가능성이 높아져요.</p>
+      <button class="btn soft sm" id="btnPersist" type="button" hidden>영구 저장 보호 다시 요청</button>
       <button class="btn danger" id="btnWipe" type="button" style="margin-top:12px">폰 저장소 비우기</button>
     </div>
   </section>
@@ -427,6 +471,20 @@
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ── 암호화 백업 비밀번호 입력 ── -->
+<div class="modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+  <div class="modalCard">
+    <h3 id="pwModalTitle">🔒 암호화된 백업이에요</h3>
+    <p class="sub" id="pwModalSub">내보낼 때 정한 비밀번호를 넣어 주세요. 비밀번호는 이 브라우저 안에서만 쓰이고 어디에도 저장되지 않아요.</p>
+    <input type="password" id="impPw" class="pwin" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="백업 비밀번호">
+    <p class="msg" id="impPwMsg" role="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn soft" id="impPwCancel" type="button" style="flex:0 0 36%">취소</button>
+      <button class="btn" id="impPwOk" type="button">복호화하고 복원</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -515,12 +573,14 @@
   }
 
   function persistRows() {
-    if (!lsSetJSON(K.rows, STATE.rows)) {
+    var ok = lsSetJSON(K.rows, STATE.rows);
+    ensurePersist();
+    if (!ok) {
       toast('폰 저장 공간이 부족해요. 백업(.json)을 먼저 받아 두세요.');
     }
   }
-  function persistNotes() { lsSetJSON(K.notes, STATE.notes); }
-  function persistMeta() { lsSetJSON(K.meta, STATE.meta); }
+  function persistNotes() { lsSetJSON(K.notes, STATE.notes); ensurePersist(); }
+  function persistMeta() { lsSetJSON(K.meta, STATE.meta); ensurePersist(); }
 
   function storageBytes() {
     var total = 0, keys = [K.meta, K.html, K.rows, K.notes, K.assets];
@@ -573,6 +633,87 @@
   async function sha256Hex(buf) {
     var h = await crypto.subtle.digest('SHA-256', buf);
     return bytesToHex(h);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     백업 파일 잠그기 — PBKDF2-SHA256(210,000회) → AES-256-GCM
+     형식: { v:1, encrypted:true, kdf:'PBKDF2-SHA256', iter:210000, cipher:'AES-256-GCM', salt, iv, data }
+     비밀번호는 이 브라우저 안에서만 쓰고 어디에도 저장하지 않는다.
+     ══════════════════════════════════════════════════════════ */
+  var BACKUP_ITER = 210000;
+
+  function bytesToB64(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function randomBytes(n) {
+    var a = new Uint8Array(n);
+    crypto.getRandomValues(a);
+    return a;
+  }
+  async function encryptBackup(password, plainText) {
+    var salt = randomBytes(16);
+    var iv = randomBytes(12);
+    var base = await crypto.subtle.importKey(
+      'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: BACKUP_ITER, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    var cipherBuf = await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(plainText));
+    return {
+      v: 1,
+      encrypted: true,
+      kdf: 'PBKDF2-SHA256',
+      iter: BACKUP_ITER,
+      cipher: 'AES-256-GCM',
+      salt: bytesToB64(salt),
+      iv: bytesToB64(iv),
+      data: bytesToB64(cipherBuf)
+    };
+  }
+  function isEncryptedBackup(obj) {
+    return !!(obj && obj.encrypted === true && obj.data && obj.salt && obj.iv);
+  }
+  async function decryptBackup(password, obj) {
+    var buf = await decryptPayload(password, obj); // 같은 PBKDF2 → AES-GCM 경로
+    return new TextDecoder('utf-8').decode(new Uint8Array(buf));
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     저장 삭제 방지 — navigator.storage.persist()
+     ══════════════════════════════════════════════════════════ */
+  var PERSIST = { supported: false, granted: false, checked: false, busy: false };
+
+  function hasPersistApi() {
+    return !!(typeof navigator !== 'undefined' && navigator.storage &&
+      typeof navigator.storage.persist === 'function' &&
+      typeof navigator.storage.persisted === 'function');
+  }
+  async function requestPersist(force) {
+    if (!hasPersistApi()) { PERSIST.checked = true; renderStorageStatus(); return false; }
+    if (PERSIST.busy) return PERSIST.granted;
+    if (PERSIST.granted && !force) { PERSIST.checked = true; return true; }
+    PERSIST.busy = true;
+    PERSIST.supported = true;
+    try {
+      if (await navigator.storage.persisted()) {
+        PERSIST.granted = true;
+      } else {
+        await navigator.storage.persist();
+        PERSIST.granted = !!(await navigator.storage.persisted());
+      }
+    } catch (e) { PERSIST.granted = false; }
+    PERSIST.busy = false;
+    PERSIST.checked = true;
+    renderStorageStatus();
+    return PERSIST.granted;
+  }
+  function ensurePersist() {
+    if (!hasPersistApi()) { PERSIST.checked = true; return; }
+    if (PERSIST.granted) return;
+    requestPersist();
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1383,30 +1524,264 @@
       legacyHtml: STATE.html || null
     };
   }
-  $('#btnExport').addEventListener('click', function () {
-    var msg = $('#exportMsg');
-    if (!hasAnyData()) {
-      msg.className = 'msg';
-      msg.textContent = '내보낼 데이터가 없어요.';
-      return;
-    }
-    var payload = exportPayload();
-    var json = JSON.stringify(payload);
-    var blob = new Blob([json], { type: 'application/json' });
+  function downloadText(text, fname) {
+    var blob = new Blob([text], { type: 'application/json' });
     var a = document.createElement('a');
-    var d = new Date();
-    var fname = '머니북v2_' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.json';
     a.href = URL.createObjectURL(blob);
     a.download = fname;
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
-    msg.className = 'msg ok';
-    msg.textContent = fname + ' 내려받는 중 (' + Math.round(json.length / 1024) + 'KB)';
-    toast('백업 파일을 내려받았어요');
+  }
+  function backupName(tag) {
+    var d = new Date();
+    return '머니북v2_' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + (tag || '') + '.json';
+  }
+
+  $('#expLock').addEventListener('change', function () {
+    var on = this.checked;
+    $('#expLockBox').hidden = !on;
+    var msg = $('#exportMsg');
+    msg.className = 'msg'; msg.textContent = '';
+    if (!on) {
+      $('#expPw').value = '';
+      $('#expPw2').value = '';
+    } else {
+      setTimeout(function () { $('#expPw').focus(); }, 60);
+    }
+  });
+
+  $('#btnExport').addEventListener('click', async function () {
+    var msg = $('#exportMsg');
+    var btn = this;
+    if (!hasAnyData()) {
+      msg.className = 'msg';
+      msg.textContent = '내보낼 데이터가 없어요.';
+      return;
+    }
+    var wantLock = $('#expLock').checked;
+    var payload = exportPayload();
+
+    if (!wantLock) {
+      var plain = JSON.stringify(payload);
+      var pfname = backupName('');
+      downloadText(plain, pfname);
+      msg.className = 'msg ok';
+      msg.textContent = pfname + ' 내려받는 중 (' + Math.round(plain.length / 1024) + 'KB) · 잠금 없음';
+      toast('백업 파일을 내려받았어요');
+      return;
+    }
+
+    if (!hasCrypto()) {
+      msg.className = 'msg';
+      msg.textContent = '이 브라우저에서는 암호화를 쓸 수 없어요. https 주소로 열어 주세요.';
+      return;
+    }
+    var pw = ($('#expPw').value || '').trim();
+    var pw2 = ($('#expPw2').value || '').trim();
+    if (pw.length < 8) {
+      msg.className = 'msg';
+      msg.textContent = '비밀번호는 8자 이상으로 정해 주세요.';
+      $('#expPw').focus();
+      return;
+    }
+    if (pw !== pw2) {
+      msg.className = 'msg';
+      msg.textContent = '두 비밀번호가 서로 달라요. 다시 확인해 주세요.';
+      $('#expPw2').focus();
+      try { $('#expPw2').select(); } catch (e) { }
+      return;
+    }
+
+    btn.disabled = true;
+    msg.className = 'msg warn';
+    msg.textContent = '암호화하는 중… (잠시 걸려요)';
+    try {
+      var enc = await encryptBackup(pw, JSON.stringify(payload));
+      var text = JSON.stringify(enc);
+      var fname = backupName('_잠금');
+      downloadText(text, fname);
+      msg.className = 'msg ok';
+      msg.textContent = fname + ' 내려받는 중 (' + Math.round(text.length / 1024) + 'KB) · AES-256-GCM 잠금';
+      toast('잠근 백업 파일을 내려받았어요');
+    } catch (e) {
+      msg.className = 'msg';
+      msg.textContent = '암호화하지 못했어요. 잠시 뒤 다시 해 보세요.';
+    }
+    $('#expPw').value = '';   // 비밀번호는 화면에 남기지 않는다
+    $('#expPw2').value = '';
+    btn.disabled = false;
   });
 
   $('#btnImport').addEventListener('click', function () { $('#importFile').click(); });
+
+  /**
+   * 가져온 객체(일반 .json 또는 복호화된 백업)를 폰 저장소에 반영한다.
+   * 반영했으면 true, 못했거나 사용자가 취소했으면 false.
+   */
+  function applyImport(obj, mode, msg) {
+    var rows = Array.isArray(obj && obj.rows) ? obj.rows : Array.isArray(obj) ? obj : null;
+    if (!rows) { msg.className = 'msg'; msg.textContent = '이 파일에는 내역이 없어요.'; return false; }
+
+    var incoming = [];
+    rows.forEach(function (r) {
+      var src = (r && r[R.s] != null) ? Number(r[R.s]) : SRC_PASTE;
+      if (src !== SRC_LEGACY && src !== SRC_PASTE && src !== SRC_MANUAL) src = SRC_PASTE;
+      var n = normalizeRow(r, src);
+      if (n) incoming.push(n);
+    });
+    var html = typeof obj.legacyHtml === 'string' ? obj.legacyHtml : '';
+
+    if (mode === 'replace') {
+      if (hasAnyData() && !confirm('지금 폰에 있는 데이터를 지우고 이 파일로 바꿀까요?\n(내역 ' + STATE.rows.length + '건 → ' + incoming.length + '건)')) {
+        msg.className = 'msg';
+        msg.textContent = '취소했어요.';
+        return false;
+      }
+      STATE.rows = incoming;
+      STATE.notes = Array.isArray(obj.notes) ? obj.notes : [];
+      STATE.assets = obj.assets || null;
+      STATE.html = html;
+      STATE.meta = obj.meta || { source: 'import', loadedAt: new Date().toISOString(), rowsParsed: incoming.length, hasHtml: !!html };
+      STATE.meta.source = 'import';
+      lsSetJSON(K.assets, STATE.assets);
+      lsSetJSON(K.notes, STATE.notes);
+      persistMeta();
+      lsSetRaw(K.html, html);
+      persistRows();
+      renderAll();
+      msg.className = 'msg ok';
+      msg.textContent = incoming.length + '건으로 복원했어요.';
+      toast('파일에서 복원했어요');
+      return true;
+    }
+
+    var key = function (r) { return [r[R.d], r[R.t], r[R.n], r[R.a]].join('|'); };
+    var seen = {};
+    STATE.rows.forEach(function (r) { seen[key(r)] = 1; });
+    var added = 0;
+    incoming.forEach(function (r) {
+      var k = key(r);
+      if (seen[k]) return;
+      seen[k] = 1;
+      STATE.rows.push(r);
+      added++;
+    });
+    if (Array.isArray(obj.notes)) {
+      obj.notes.forEach(function (n) {
+        if (!n || !n.x) return;
+        if (!STATE.notes.some(function (x) { return x.x === n.x && x.t === n.t; })) STATE.notes.push(n);
+      });
+      lsSetJSON(K.notes, STATE.notes);
+    }
+    if (!STATE.meta && obj.meta) {
+      STATE.meta = obj.meta;
+      STATE.meta.source = 'import';
+    }
+    if (html && !STATE.html) {
+      STATE.html = html;
+    }
+    if (STATE.html) {
+      if (STATE.meta) { STATE.meta.hasHtml = true; }
+      lsSetRaw(K.html, STATE.html);
+    }
+    if (STATE.meta) persistMeta();
+    if (!STATE.assets && obj.assets) { STATE.assets = obj.assets; lsSetJSON(K.assets, STATE.assets); }
+    persistRows();
+    renderAll();
+    msg.className = 'msg ok';
+    msg.textContent = added + '건을 더했어요.' + (incoming.length - added ? ' 중복 ' + (incoming.length - added) + '건은 넘어갔어요.' : '');
+    toast(added + '건 병합했어요');
+    return true;
+  }
+
+  /* 암호화된 백업: 비밀번호 모달 → 브라우저 안에서만 복호화 */
+  var pendingImport = null;   // { obj, mode }
+
+  function openPwModal(fileName) {
+    $('#impPw').value = '';
+    var pm = $('#impPwMsg');
+    pm.className = 'msg';
+    pm.textContent = '';
+    $('#pwModalSub').textContent = (fileName ? '[ ' + fileName + ' ] ' : '') +
+      '내보낼 때 정한 비밀번호를 넣어 주세요. 비밀번호는 이 브라우저 안에서만 쓰이고 어디에도 저장되지 않아요.';
+    $('#impPwOk').disabled = false;
+    $('#impPwOk').textContent = '복호화하고 복원';
+    $('#pwModal').hidden = false;
+    var msg = $('#importMsg');
+    msg.className = 'msg warn';
+    msg.textContent = '암호화된 백업이에요. 비밀번호를 넣어 주세요.';
+    setTimeout(function () { $('#impPw').focus(); }, 70);
+  }
+
+  function closePwModal(cancelled) {
+    $('#pwModal').hidden = true;
+    $('#impPw').value = '';
+    $('#impPwMsg').className = 'msg';
+    $('#impPwMsg').textContent = '';
+    if (cancelled) {
+      pendingImport = null;
+      var msg = $('#importMsg');
+      msg.className = 'msg';
+      msg.textContent = '복원을 취소했어요.';
+      $('#importFile').value = '';
+    }
+  }
+
+  async function runDecryptImport() {
+    if (!pendingImport) { closePwModal(true); return; }
+    var input = $('#impPw');
+    var pm = $('#impPwMsg');
+    var msg = $('#importMsg');
+    var pw = (input.value || '').trim();
+    if (!pw) { pm.className = 'msg'; pm.textContent = '비밀번호를 넣어 주세요.'; input.focus(); return; }
+    if (!hasCrypto()) { pm.className = 'msg'; pm.textContent = '이 브라우저에서는 풀 수 없어요. https 주소로 열어 주세요.'; return; }
+
+    var okBtn = $('#impPwOk');
+    okBtn.disabled = true;
+    okBtn.innerHTML = '<span class="spin"></span>푸는 중';
+    pm.className = 'msg warn';
+    pm.textContent = '브라우저 안에서 복호화하는 중…';
+
+    var text, obj, mode = pendingImport.mode;
+    try {
+      text = await decryptBackup(pw, pendingImport.obj);
+    } catch (err) {
+      okBtn.disabled = false;
+      okBtn.textContent = '복호화하고 복원';
+      var name = (err && err.name) || '';
+      pm.className = 'msg';
+      pm.textContent = (name === 'OperationError')
+        ? '비밀번호가 맞지 않아요. 다시 확인해 주세요.'
+        : '복호화하지 못했어요. 잠시 뒤 다시 해 보세요.';
+      input.focus();
+      try { input.select(); } catch (e) { }
+      return;
+    }
+
+    input.value = '';          // 비밀번호는 화면에서도 지운다
+    pendingImport = null;
+    closePwModal(false);
+    try { obj = JSON.parse(text); }
+    catch (e) {
+      msg.className = 'msg';
+      msg.textContent = '풀었지만 백업 파일 형식이 아니에요.';
+      $('#importFile').value = '';
+      return;
+    }
+    var done = applyImport(obj, mode, msg);
+    if (done) toast('잠근 백업을 풀어서 복원했어요');
+    $('#importFile').value = '';
+  }
+
+  $('#impPwOk').addEventListener('click', runDecryptImport);
+  $('#impPwCancel').addEventListener('click', function () { closePwModal(true); });
+  $('#impPw').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); runDecryptImport(); }
+  });
+  $('#pwModal').addEventListener('click', function (ev) {
+    if (ev.target === this) closePwModal(true);   // 바깥을 누르면 취소
+  });
 
   $('#importFile').addEventListener('change', function () {
     var file = this.files && this.files[0];
@@ -1418,77 +1793,12 @@
       var obj;
       try { obj = JSON.parse(String(reader.result)); }
       catch (e) { msg.className = 'msg'; msg.textContent = '읽을 수 없는 파일이에요. 내보내기로 받은 .json인지 확인해 주세요.'; return; }
-      var rows = Array.isArray(obj && obj.rows) ? obj.rows : Array.isArray(obj) ? obj : null;
-      if (!rows) { msg.className = 'msg'; msg.textContent = '이 파일에는 내역이 없어요.'; return; }
-
-      var incoming = [];
-      rows.forEach(function (r) {
-        var src = (r && r[R.s] != null) ? Number(r[R.s]) : SRC_PASTE;
-        if (src !== SRC_LEGACY && src !== SRC_PASTE && src !== SRC_MANUAL) src = SRC_PASTE;
-        var n = normalizeRow(r, src);
-        if (n) incoming.push(n);
-      });
-      var html = typeof obj.legacyHtml === 'string' ? obj.legacyHtml : '';
-
-      if (mode === 'replace') {
-        if (hasAnyData() && !confirm('지금 폰에 있는 데이터를 지우고 이 파일로 바꿀까요?\n(내역 ' + STATE.rows.length + '건 → ' + incoming.length + '건)')) {
-          msg.className = 'msg';
-          msg.textContent = '취소했어요.';
-          return;
-        }
-        STATE.rows = incoming;
-        STATE.notes = Array.isArray(obj.notes) ? obj.notes : [];
-        STATE.assets = obj.assets || null;
-        STATE.html = html;
-        STATE.meta = obj.meta || { source: 'import', loadedAt: new Date().toISOString(), rowsParsed: incoming.length, hasHtml: !!html };
-      STATE.meta.source = 'import';
-        lsSetJSON(K.assets, STATE.assets);
-        lsSetJSON(K.notes, STATE.notes);
-        persistMeta();
-        lsSetRaw(K.html, html);
-        persistRows();
-        renderAll();
-        msg.className = 'msg ok';
-        msg.textContent = incoming.length + '건으로 복원했어요.';
-        toast('파일에서 복원했어요');
-      } else {
-        var key = function (r) { return [r[R.d], r[R.t], r[R.n], r[R.a]].join('|'); };
-        var seen = {};
-        STATE.rows.forEach(function (r) { seen[key(r)] = 1; });
-        var added = 0;
-        incoming.forEach(function (r) {
-          var k = key(r);
-          if (seen[k]) return;
-          seen[k] = 1;
-          STATE.rows.push(r);
-          added++;
-        });
-        if (Array.isArray(obj.notes)) {
-          obj.notes.forEach(function (n) {
-            if (!n || !n.x) return;
-            if (!STATE.notes.some(function (x) { return x.x === n.x && x.t === n.t; })) STATE.notes.push(n);
-          });
-          lsSetJSON(K.notes, STATE.notes);
-        }
-        if (!STATE.meta && obj.meta) {
-          STATE.meta = obj.meta;
-          STATE.meta.source = 'import';
-        }
-        if (html && !STATE.html) {
-          STATE.html = html;
-        }
-        if (STATE.html) {
-          if (STATE.meta) { STATE.meta.hasHtml = true; }
-          lsSetRaw(K.html, STATE.html);
-        }
-        if (STATE.meta) persistMeta();
-        if (!STATE.assets && obj.assets) { STATE.assets = obj.assets; lsSetJSON(K.assets, STATE.assets); }
-        persistRows();
-        renderAll();
-        msg.className = 'msg ok';
-        msg.textContent = added + '건을 더했어요.' + (incoming.length - added ? ' 중복 ' + (incoming.length - added) + '건은 넘어갔어요.' : '');
-        toast(added + '건 병합했어요');
+      if (isEncryptedBackup(obj)) {
+        pendingImport = { obj: obj, mode: mode };
+        openPwModal(file.name);
+        return;
       }
+      applyImport(obj, mode, msg);
       $('#importFile').value = '';
     };
     reader.onerror = function () {
@@ -1562,7 +1872,28 @@
     $('#stSize').textContent = bytes > 1024 * 1024
       ? (bytes / 1024 / 1024).toFixed(2) + 'MB'
       : Math.round(bytes / 1024) + 'KB';
+
+    var st = $('#stPersist');
+    if (!PERSIST.checked) {
+      st.textContent = '확인 중…';
+    } else if (hasPersistApi() && PERSIST.granted) {
+      st.textContent = '영구 저장 보호됨';
+      st.style.color = 'var(--ok)';
+    } else {
+      st.textContent = '일반 저장(브라우저 정책에 따름)';
+      st.style.color = 'var(--warn)';
+    }
+    var pb = $('#btnPersist');
+    if (pb) pb.hidden = !hasPersistApi() || PERSIST.granted;
   }
+
+  $('#btnPersist').addEventListener('click', async function () {
+    var b = this;
+    b.disabled = true;
+    var ok = await requestPersist(true);
+    b.disabled = false;
+    toast(ok ? '영구 저장으로 보호했어요' : '아직 허용되지 않았어요. 홈화면에 앱으로 추가해 보세요.');
+  });
 
   function renderTopSub() {
     var sub = $('#topSub');
@@ -1592,6 +1923,7 @@
 
   loadState();
   monthOptions($('#pasteMonth'), todayISO().slice(0, 7));
+  ensurePersist();            // 페이지 초기화 시 영구 저장 보호 요청
   renderAll();
 
   if (hasAnyData()) {
