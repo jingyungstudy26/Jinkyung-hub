@@ -695,7 +695,8 @@
   async function requestPersist(force) {
     if (!hasPersistApi()) { PERSIST.checked = true; renderStorageStatus(); return false; }
     if (PERSIST.busy) return PERSIST.granted;
-    if (PERSIST.granted && !force) { PERSIST.checked = true; return true; }
+    // 자동 재요청으로 매번 권한 창을 띄우지 않는다: 한 번 확인했으면 사용자가 버튼을 눌렀을 때(force)만 다시 시도
+    if (!force && PERSIST.checked) return PERSIST.granted;
     PERSIST.busy = true;
     PERSIST.supported = true;
     try {
