@@ -272,8 +272,8 @@
     flex:0 0 auto;padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:800;
     color:#FFC7CF;background:rgba(251,113,133,.16);border:1px solid rgba(251,113,133,.32);
   }
-  .bigNum{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
-  .bigNum small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .bigNum{margin:8px 0 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .bigNum b{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 
   /* 탭바 */
   .tabs{
@@ -520,8 +520,8 @@
       <p class="eyebrow">점검 ③</p>
       <h3>긴 숫자 자동 마스킹</h3>
       <p class="sub">내역·계좌·메모·자산에 든 계좌번호·전화번호·카드번호처럼 <b>8자리 이상</b> 숫자는 뒤 4자리만 남기고 <b>****1234</b>로 가려 저장해요. 불러오기·붙여넣기·백업 가져오기·직접 메모 어디로 들어와도 자동으로 적용되고, 이미 저장된 데이터도 아래 버튼으로 정리할 수 있어요. (날짜·금액은 건드리지 않아요.)</p>
-      <div class="verdict ok" id="maskHead">총 0건 마스킹됨</div>
-      <p class="bigNum" id="maskTotal">0<small>건 마스킹됨</small></p>
+      <div class="verdict ok" id="maskHead">아직 가린 긴 숫자가 없어요</div>
+      <p class="bigNum">총 <b id="maskTotal">0</b>건 마스킹됨</p>
       <div class="kv"><span class="l">내역 이름</span><span class="n" id="maskRows">0건</span></div>
       <div class="kv"><span class="l">계좌·카드</span><span class="n" id="maskAcc">0건</span></div>
       <div class="kv"><span class="l">메모</span><span class="n" id="maskNotes">0건</span></div>
@@ -2271,11 +2271,11 @@
     $('#maskAcc').textContent = fmt(st.acc) + '건';
     $('#maskNotes').textContent = fmt(st.notes) + '건';
     $('#maskAssets').textContent = fmt(st.assets) + '건';
-    $('#maskTotal').innerHTML = fmt(st.total) + '<small>건 마스킹됨</small>';
+    $('#maskTotal').textContent = fmt(st.total);
     var head = $('#maskHead');
     head.className = 'verdict ' + (st.total ? 'ok' : 'bad');
     head.textContent = st.total
-      ? '총 ' + fmt(st.total) + '건 마스킹됨 · 긴 숫자는 폰에 가려서 저장돼요'
+      ? '긴 숫자는 폰에 가려서 저장돼요'
       : '아직 가린 긴 숫자가 없어요';
   }
 
