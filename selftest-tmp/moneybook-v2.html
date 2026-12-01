@@ -336,7 +336,7 @@
       <h2>내역을 붙여넣으면 정리해요</h2>
       <p class="sub">뱅크샐러드 앱·웹에서 내역을 길게 눌러 복사한 뒤 그대로 붙여넣으세요. 탭·줄바꿈으로 나뉜 줄을 날짜·내역·금액·카테고리·계좌로 나눠 담아요.</p>
       <label class="fld" for="pasteBox">붙여넣기</label>
-      <textarea id="pasteBox" placeholder="2026-11-30 12:34&#9;지출&#9;스타벅스 강남점&#9;-5,600&#9;삼성카드&#10;11/30&#9;수입&#9;이자&#9;1,200&#10;2026-11-29  쿠팡  -32,900  우리카드"></textarea>
+      <textarea id="pasteBox" placeholder="예) 2026-11-30 12:34&#9;지출&#9;예시 내역&#9;-5,600&#9;예시카드&#10;11/30&#9;수입&#9;이자&#9;1,200&#10;2026-11-29  예시 내역&#9;-32,900&#9;체크카드"></textarea>
       <div class="row" style="margin-top:10px">
         <select id="pasteMonth" aria-label="날짜가 없을 때 넣을 달"></select>
       </div>
@@ -867,8 +867,8 @@
     }
     var n = STATE.rows.filter(function (r) { return r[R.s] === SRC_LEGACY; }).length;
     var when = STATE.meta && STATE.meta.loadedAt ? new Date(STATE.meta.loadedAt) : null;
-    var stamp = when ? (when.getFullYear() + '.' + pad(when.getMonth() + 1) + '.' + pad(when.getDate())) : '';
-    $('#legacyMeta').textContent = '기존 머니북 화면 · ' + n + '건' + (stamp ? ' · ' + stamp + ' 불러옴' : '');
+    var stamp = when ? (pad(when.getMonth() + 1) + '.' + pad(when.getDate())) : '';
+    $('#legacyMeta').textContent = '기존 머니북 · ' + n + '건' + (stamp ? ' · ' + stamp + ' 불러옴' : '');
   }
   function closeFull() {
     $('#legacyBox').classList.remove('full');
