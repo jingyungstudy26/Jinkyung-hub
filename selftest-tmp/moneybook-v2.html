@@ -1421,7 +1421,9 @@
 
       var incoming = [];
       rows.forEach(function (r) {
-        var n = normalizeRow(r, (r && r[R.s] != null) ? Number(r[R.s]) || SRC_PASTE : SRC_PASTE);
+        var src = (r && r[R.s] != null) ? Number(r[R.s]) : SRC_PASTE;
+        if (src !== SRC_LEGACY && src !== SRC_PASTE && src !== SRC_MANUAL) src = SRC_PASTE;
+        var n = normalizeRow(r, src);
         if (n) incoming.push(n);
       });
       var html = typeof obj.legacyHtml === 'string' ? obj.legacyHtml : '';
@@ -1466,11 +1468,18 @@
           });
           lsSetJSON(K.notes, STATE.notes);
         }
+        if (!STATE.meta && obj.meta) {
+          STATE.meta = obj.meta;
+          STATE.meta.source = 'import';
+        }
         if (html && !STATE.html) {
           STATE.html = html;
-          if (STATE.meta) { STATE.meta.hasHtml = true; persistMeta(); }
-          lsSetRaw(K.html, html);
         }
+        if (STATE.html) {
+          if (STATE.meta) { STATE.meta.hasHtml = true; }
+          lsSetRaw(K.html, STATE.html);
+        }
+        if (STATE.meta) persistMeta();
         if (!STATE.assets && obj.assets) { STATE.assets = obj.assets; lsSetJSON(K.assets, STATE.assets); }
         persistRows();
         renderAll();
