@@ -248,10 +248,37 @@
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;color:#9FB0C6;
   }
 
+  /* 점검 */
+  .verdict{
+    display:flex;align-items:center;gap:8px;margin:10px 0 8px;padding:11px 12px;border-radius:12px;
+    font-size:12.5px;font-weight:800;line-height:1.45;
+  }
+  .verdict.ok{color:#BDF3D8;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28)}
+  .verdict.bad{color:#FFC7CF;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.30)}
+  .chkList{list-style:none;margin:0;padding:0}
+  .chkList li{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;
+    border-bottom:1px dashed rgba(255,255,255,.07);font-size:12.5px;color:#C7D2E0;line-height:1.45;
+  }
+  .chkList li:last-child{border-bottom:0}
+  .chkList .k{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .chkList .r{display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+  .chkList .s{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .st-ok{
+    flex:0 0 auto;padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:800;
+    color:#BDF3D8;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.30);
+  }
+  .st-bad{
+    flex:0 0 auto;padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:800;
+    color:#FFC7CF;background:rgba(251,113,133,.16);border:1px solid rgba(251,113,133,.32);
+  }
+  .bigNum{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+  .bigNum small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+
   /* 탭바 */
   .tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    display:grid;grid-template-columns:repeat(5,1fr);
+    display:grid;grid-template-columns:repeat(6,1fr);
     padding:8px 6px calc(8px + env(safe-area-inset-bottom));
     background:rgba(10,16,28,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     border-top:1px solid var(--line);
@@ -461,6 +488,49 @@
       <button class="btn danger" id="btnWipe" type="button" style="margin-top:12px">폰 저장소 비우기</button>
     </div>
   </section>
+
+  <!-- ── 점검 ── -->
+  <section class="tab" id="tab-check">
+    <div class="card solid">
+      <p class="eyebrow">점검 ①</p>
+      <h2>기존 머니북 ↔ v2 일치 점검</h2>
+      <p class="sub">비밀번호를 넣으면 <b>이 브라우저 안에서만</b> 기존 머니북(<code>assets/moneybook.json</code>)을 풀어 폰에 저장된 v2 내역과 맞춰 봐요. 비밀번호는 저장하지도, 보내지도 않고 결과에는 <b>건수·월·날짜만</b> 나오며 금액·상호명·계좌는 표시하지 않아요.</p>
+      <label class="fld" for="chkPw">머니북 비밀번호</label>
+      <input type="password" id="chkPw" class="pwin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="숫자 6자리">
+      <label class="fld" for="chkScope" style="margin-top:9px">비교 대상</label>
+      <select id="chkScope" aria-label="비교 대상">
+        <option value="legacy">기존 머니북분과 비교</option>
+        <option value="all">전체 데이터와 비교</option>
+      </select>
+      <button class="btn" id="btnCheckMatch" type="button">일치 점검 실행</button>
+      <p class="msg" id="chkMsg" role="status" aria-live="polite"></p>
+      <div id="chkResult"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">점검 ②</p>
+      <h3>백업 내보내기 → 불러오기 무손상 테스트</h3>
+      <p class="sub">가짜 점검용 데이터를 <b>메모리에서만</b> 써서 내보내기 형식(일반·암호화 왕복)과 병합·중복 건너뛰기를 확인해요. 폰 저장소(localStorage)는 <b>한 바이트도</b> 건드리지 않고, 끝나면 그 사실까지 검사해 보여 줘요.</p>
+      <button class="btn soft" id="btnSelfTest" type="button">무손상 테스트 실시</button>
+      <p class="msg" id="testMsg" role="status" aria-live="polite"></p>
+      <div id="testResult"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">점검 ③</p>
+      <h3>긴 숫자 자동 마스킹</h3>
+      <p class="sub">내역·계좌·메모·자산에 든 계좌번호·전화번호·카드번호처럼 <b>8자리 이상</b> 숫자는 뒤 4자리만 남기고 <b>****1234</b>로 가려 저장해요. 불러오기·붙여넣기·백업 가져오기·직접 메모 어디로 들어와도 자동으로 적용되고, 이미 저장된 데이터도 아래 버튼으로 정리할 수 있어요. (날짜·금액은 건드리지 않아요.)</p>
+      <div class="verdict ok" id="maskHead">총 0건 마스킹됨</div>
+      <p class="bigNum" id="maskTotal">0<small>건 마스킹됨</small></p>
+      <div class="kv"><span class="l">내역 이름</span><span class="n" id="maskRows">0건</span></div>
+      <div class="kv"><span class="l">계좌·카드</span><span class="n" id="maskAcc">0건</span></div>
+      <div class="kv"><span class="l">메모</span><span class="n" id="maskNotes">0건</span></div>
+      <div class="kv"><span class="l">자산 이름·키</span><span class="n" id="maskAssets">0건</span></div>
+      <button class="btn soft" id="btnMaskNow" type="button" style="margin-top:12px">저장된 데이터 정리(마스킹 적용)</button>
+      <p class="msg" id="maskMsg" role="status" aria-live="polite"></p>
+      <p class="hint">마스킹은 원본을 완전히 지우지는 않아요. 가림 처리된 값을 본인이 나중에 알아봐야 할 때를 위해 <b>뒤 4자리</b>만 남기는 방식이에요.</p>
+    </div>
+  </section>
 </main>
 
 <nav class="tabs" aria-label="머니북 v2 탭">
@@ -469,6 +539,7 @@
   <button data-tab="paste" type="button"><span class="ic">📥</span><span>정리</span></button>
   <button data-tab="rows" type="button"><span class="ic">📋</span><span>내역</span></button>
   <button data-tab="backup" type="button"><span class="ic">💾</span><span>백업</span></button>
+  <button data-tab="check" type="button"><span class="ic">🔍</span><span>점검</span></button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -550,6 +621,109 @@
     el.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     긴 숫자 자동 마스킹
+     - 계좌·카드·전화번호처럼 8자리 이상 숫자(하이픈 포함)는 뒤 4자리만 남기고 ****1234
+     - 날짜(2026-11-30)·금액(1,234,567 / -4,500원)은 건드리지 않는다
+     ══════════════════════════════════════════════════════════ */
+  var MASK_TOKEN_RE = /\*{4}\d{4}/g;
+  var MASK_TOKEN_TEST = /\*{4}\d{4}/;
+  var DATE_TOKEN_RE = /^(?:19|20)\d{2}[-.\/]\d{1,2}[-.\/]\d{1,2}$/;
+
+  function maskLongNumbers(value) {
+    var s = String(value == null ? '' : value);
+    if (!s || !/[0-9]/.test(s)) return s;
+    return s.replace(/[0-9][0-9-]*[0-9]/g, function (run) {
+      var digits = run.replace(/-/g, '');
+      if (digits.length < 8) return run;          // 8자리 미만은 그대로
+      if (DATE_TOKEN_RE.test(run)) return run;    // 2026-11-30 같은 날짜
+      return '****' + digits.slice(-4);          // 뒤 4자리만 남기고 가림
+    });
+  }
+  function countMaskTokens(value) {
+    var m = String(value == null ? '' : value).match(MASK_TOKEN_RE);
+    return m ? m.length : 0;
+  }
+  var MASK_ROW_FIELDS = [3, 5, 6, 7, 8];   // n(내역) · acc(계좌) · c1~c3(분류)
+
+  function maskRowFields(row) {
+    for (var i = 0; i < MASK_ROW_FIELDS.length; i++) {
+      var idx = MASK_ROW_FIELDS[i];
+      row[idx] = maskLongNumbers(row[idx]);
+    }
+    return row;
+  }
+  function maskNotesList(list) {
+    if (!Array.isArray(list)) return list;
+    list.forEach(function (n) { if (n && n.x != null) n.x = maskLongNumbers(n.x); });
+    return list;
+  }
+  function maskAssetsObj(assets) {
+    if (!assets || !Array.isArray(assets.items)) return assets;
+    assets.items.forEach(function (it) {
+      if (!it) return;
+      it.key = maskLongNumbers(it.key);
+      it.label = maskLongNumbers(it.label);
+      it.note = maskLongNumbers(it.note);
+    });
+    return assets;
+  }
+
+  /** 지금 폰에 저장된 데이터에 남아 있는 마스킹 개수 */
+  function maskStats() {
+    var st = { rows: 0, acc: 0, notes: 0, assets: 0, total: 0 };
+    STATE.rows.forEach(function (r) {
+      st.rows += countMaskTokens(r[3]) + countMaskTokens(r[6]) + countMaskTokens(r[7]) + countMaskTokens(r[8]);
+      st.acc += countMaskTokens(r[5]);
+    });
+    STATE.notes.forEach(function (n) { st.notes += countMaskTokens(n && n.x); });
+    if (STATE.assets && Array.isArray(STATE.assets.items)) {
+      STATE.assets.items.forEach(function (it) {
+        if (!it) return;
+        st.assets += countMaskTokens(it.key) + countMaskTokens(it.label) + countMaskTokens(it.note);
+      });
+    }
+    st.total = st.rows + st.acc + st.notes + st.assets;
+    return st;
+  }
+
+  /**
+   * 이미 저장된 데이터에 마스킹을 소급 적용한다(자동 정규화·수동 정리).
+   * 바뀐 게 있을 때만 저장소에 쓴다.
+   */
+  function normalizeMaskedData() {
+    var before = maskStats().total;
+    var changed = false;
+    STATE.rows.forEach(function (r) {
+      for (var i = 0; i < MASK_ROW_FIELDS.length; i++) {
+        var idx = MASK_ROW_FIELDS[i];
+        var v = maskLongNumbers(r[idx]);
+        if (v !== r[idx]) { r[idx] = v; changed = true; }
+      }
+    });
+    STATE.notes.forEach(function (n) {
+      if (!n) return;
+      var v = maskLongNumbers(n.x);
+      if (v !== n.x) { n.x = v; changed = true; }
+    });
+    if (STATE.assets && Array.isArray(STATE.assets.items)) {
+      STATE.assets.items.forEach(function (it) {
+        if (!it) return;
+        ['key', 'label', 'note'].forEach(function (f) {
+          var v = maskLongNumbers(it[f]);
+          if (v !== it[f]) { it[f] = v; changed = true; }
+        });
+      });
+    }
+    if (changed) {
+      persistRows();
+      persistNotes();
+      lsSetJSON(K.assets, STATE.assets);
+    }
+    var after = maskStats().total;
+    return { changed: changed, newly: Math.max(0, after - before), total: after };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -781,14 +955,14 @@
     d = String(d).slice(0, 10).replace(/[./]/g, '-').replace(/^(\d{4})-(\d)-/, '$1-0$2-').replace(/-(\d)$/, '-0$1');
     a = Number(String(a == null ? 0 : a).replace(/[,\s원]/g, '')) || 0;
     if (!a) return null;
-    return [
+    return maskRowFields([
       d, String(t == null ? '' : t).slice(0, 8),
       String(k || (a < 0 ? '지출' : '수입')),
       String(n == null ? '' : n).slice(0, 80),
       a, String(acc == null ? '' : acc).slice(0, 40),
       String(c1 == null ? '' : c1), String(c2 == null ? '' : c2), String(c3 == null ? '' : c3),
       src == null ? SRC_LEGACY : src
-    ];
+    ]);
   }
 
   function rowsFromDoc(text, src) {
@@ -810,13 +984,39 @@
     Object.keys(assets).forEach(function (key) {
       var v = assets[key];
       if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.value === 'number') {
-        items.push({ key: key, label: v.label || key, value: v.value, note: v.note || '' });
+        items.push({
+          key: maskLongNumbers(key),
+          label: maskLongNumbers(v.label || key),
+          value: v.value,
+          note: maskLongNumbers(v.note || '')
+        });
         total += v.value;
       }
     });
     if (typeof assets.debt === 'number') debt = assets.debt;
     if (!items.length) return null;
     return { items: items, total: total, debt: debt, asOf: assets.asOf || '' };
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     병합(중복 건너뛰기) — 가져오기와 미리보기 저장이 같은 함수를 쓴다.
+     순수 함수: 받은 배열·상태를 바꾸지 않고 새 결과를 돌려준다.
+     ══════════════════════════════════════════════════════════ */
+  function rowKey(r) { return [r[0], r[1], r[3], r[4]].join('|'); }
+
+  function mergeRows(base, incoming) {
+    var out = (base || []).slice();
+    var seen = {};
+    out.forEach(function (r) { seen[rowKey(r)] = 1; });
+    var added = 0, dup = 0;
+    (incoming || []).forEach(function (r) {
+      var k = rowKey(r);
+      if (seen[k]) { dup++; return; }
+      seen[k] = 1;
+      out.push(r);
+      added++;
+    });
+    return { rows: out, added: added, dup: dup };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -839,6 +1039,9 @@
       }
     }
     if (!Array.isArray(STATE.notes)) STATE.notes = [];
+    STATE.assets = maskAssetsObj(STATE.assets);
+    STATE.notes = maskNotesList(STATE.notes);
+    normalizeMaskedData();   // 이미 저장된 데이터에도 소급 적용(바뀐 게 있을 때만 저장)
   }
 
   function hasAnyData() {
@@ -1329,8 +1532,8 @@
       if (!cat2) cat2 = guessMid(name);
       var c1 = type === '수입' ? '수입' : type === '이체' ? '지출제외' : bigCatOf(cat2);
 
-      out.push([date, time, type, name.slice(0, 80), amount, acc.slice(0, 40),
-        c1, cat2 || '기타', '', SRC_PASTE]);
+      out.push(maskRowFields([date, time, type, name.slice(0, 80), amount, acc.slice(0, 40),
+        c1, cat2 || '기타', '', SRC_PASTE]));
     });
 
     return { rows: out, skipped: skipped };
@@ -1400,23 +1603,19 @@
     renderPreview();
   });
   $('#btnPrevSave').addEventListener('click', function () {
-    var key = function (r) { return [r[R.d], r[R.t], r[R.n], r[R.a]].join('|'); };
-    var seen = {};
-    STATE.rows.forEach(function (r) { seen[key(r)] = 1; });
-    var added = 0, dup = 0;
-    PREVIEW.forEach(function (p) {
-      if (!p.on) return;
-      var k = key(p.row);
-      if (seen[k]) { dup++; return; }
-      seen[k] = 1;
-      STATE.rows.push(p.row);
-      added++;
-    });
+    var picked = PREVIEW.filter(function (p) { return p.on; }).map(function (p) { return p.row; });
+    var merged = mergeRows(STATE.rows, picked);
+    STATE.rows = merged.rows;
+    var added = merged.added, dup = merged.dup;
     STATE.rows.sort(function (a, b) { return String(b[R.d] + (b[R.t] || '')).localeCompare(String(a[R.d] + (a[R.t] || ''))); });
     persistRows();
     var msg = $('#saveMsg');
+    var masked = picked.reduce(function (n, r) {
+      return n + countMaskTokens(r[R.n]) + countMaskTokens(r[R.acc]);
+    }, 0);
     msg.className = 'msg ok';
-    msg.textContent = added + '건 저장했어요.' + (dup ? ' 중복 ' + dup + '건은 건너뛰었어요.' : '');
+    msg.textContent = added + '건 저장했어요.' + (dup ? ' 중복 ' + dup + '건은 건너뛰었어요.' : '')
+      + (masked ? ' 긴 숫자 ' + masked + '건은 ****로 가렸어요.' : '');
     PREVIEW = [];
     $('#pasteBox').value = '';
     $('#previewCard').hidden = true;
@@ -1502,7 +1701,7 @@
     var text = box.value.trim();
     var msg = $('#noteMsg');
     if (!text) { msg.className = 'msg'; msg.textContent = '메모가 비어 있어요.'; return; }
-    STATE.notes.push({ t: nowLabel(), x: text });
+    STATE.notes.push({ t: nowLabel(), x: maskLongNumbers(text) });
     persistNotes();
     box.value = '';
     msg.className = 'msg ok';
@@ -1641,8 +1840,8 @@
         return false;
       }
       STATE.rows = incoming;
-      STATE.notes = Array.isArray(obj.notes) ? obj.notes : [];
-      STATE.assets = obj.assets || null;
+      STATE.notes = maskNotesList(Array.isArray(obj.notes) ? obj.notes : []);
+      STATE.assets = maskAssetsObj(obj.assets || null);
       STATE.html = html;
       STATE.meta = obj.meta || { source: 'import', loadedAt: new Date().toISOString(), rowsParsed: incoming.length, hasHtml: !!html };
       STATE.meta.source = 'import';
@@ -1658,21 +1857,15 @@
       return true;
     }
 
-    var key = function (r) { return [r[R.d], r[R.t], r[R.n], r[R.a]].join('|'); };
-    var seen = {};
-    STATE.rows.forEach(function (r) { seen[key(r)] = 1; });
-    var added = 0;
-    incoming.forEach(function (r) {
-      var k = key(r);
-      if (seen[k]) return;
-      seen[k] = 1;
-      STATE.rows.push(r);
-      added++;
-    });
+    var merged = mergeRows(STATE.rows, incoming);
+    STATE.rows = merged.rows;
+    var added = merged.added;
     if (Array.isArray(obj.notes)) {
       obj.notes.forEach(function (n) {
         if (!n || !n.x) return;
-        if (!STATE.notes.some(function (x) { return x.x === n.x && x.t === n.t; })) STATE.notes.push(n);
+        if (!STATE.notes.some(function (x) { return x.x === maskLongNumbers(n.x) && x.t === n.t; })) {
+          STATE.notes.push({ t: n.t, x: maskLongNumbers(n.x) });
+        }
       });
       lsSetJSON(K.notes, STATE.notes);
     }
@@ -1688,7 +1881,7 @@
       lsSetRaw(K.html, STATE.html);
     }
     if (STATE.meta) persistMeta();
-    if (!STATE.assets && obj.assets) { STATE.assets = obj.assets; lsSetJSON(K.assets, STATE.assets); }
+    if (!STATE.assets && obj.assets) { STATE.assets = maskAssetsObj(obj.assets); lsSetJSON(K.assets, STATE.assets); }
     persistRows();
     renderAll();
     msg.className = 'msg ok';
@@ -1811,6 +2004,293 @@
   });
 
   /* ══════════════════════════════════════════════════════════
+     점검 화면
+       ① 기존 머니북 ↔ v2 일치 (건수·월별 합계·마지막 날짜만, 금액표시 X)
+       ② 백업 내보내기 → 불러오기 무손상 테스트 (메모리만, localStorage 무변경)
+       ③ 긴 숫자 마스킹 현황
+     ══════════════════════════════════════════════════════════ */
+  function monthSumsOf(rows) {
+    var map = {};
+    (rows || []).forEach(function (r) {
+      var m = String(r[R.d] || '').slice(0, 7);
+      if (!/^\d{4}-\d{2}$/.test(m)) return;
+      map[m] = (map[m] || 0) + Math.round(Number(r[R.a]) || 0);
+    });
+    return map;
+  }
+  function lastDateOf(rows) {
+    var max = '';
+    (rows || []).forEach(function (r) {
+      var d = String(r[R.d] || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > max) max = d;
+    });
+    return max;
+  }
+  function chkChip(ok, okText, badText) {
+    return '<span class="' + (ok ? 'st-ok' : 'st-bad') + '">' + (ok ? (okText || '일치') : (badText || '불일치')) + '</span>';
+  }
+  function setChkMsg(text, kind) {
+    var el = $('#chkMsg');
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+    el.textContent = text || '';
+  }
+
+  function renderMatchResult(res) {
+    var srcSums = monthSumsOf(res.src);
+    var v2Sums = monthSumsOf(res.v2);
+    var set = {};
+    Object.keys(srcSums).forEach(function (m) { set[m] = 1; });
+    Object.keys(v2Sums).forEach(function (m) { set[m] = 1; });
+    var months = Object.keys(set).sort();
+
+    var countOk = res.srcN === res.v2N;
+    var srcLast = lastDateOf(res.src);
+    var v2Last = lastDateOf(res.v2);
+    var lastOk = !!srcLast && srcLast === v2Last;
+    var monthRows = months.map(function (m) {
+      return { m: m, ok: Math.round(srcSums[m] || 0) === Math.round(v2Sums[m] || 0) };
+    });
+    var badMonths = monthRows.filter(function (x) { return !x.ok; });
+    var allOk = countOk && lastOk && !badMonths.length && res.srcN > 0;
+    var badCount = (countOk ? 0 : 1) + (lastOk ? 0 : 1) + badMonths.length;
+
+    var h = '';
+    h += '<div class="verdict ' + (allOk ? 'ok' : 'bad') + '">'
+      + (allOk ? '✅ 전체 일치' : '⚠️ 불일치 ' + badCount + '곳') + '</div>';
+    if (res.note) h += '<p class="msg warn" style="text-align:left;margin:0 0 6px">' + esc(res.note) + '</p>';
+    if (res.integrity === 'mismatch') {
+      h += '<p class="msg warn" style="text-align:left;margin:0 0 6px">파일 지문(sha256)이 맞지 않아요. 받아 둔 파일이 바뀌었을 수 있어요.</p>';
+    }
+    h += '<ul class="chkList">';
+    h += '<li><span class="k">① 건수<span class="s">기존 ' + fmt(res.srcN) + '건 / v2 ' + fmt(res.v2N) + '건</span></span>'
+      + '<span class="r">' + chkChip(countOk) + '</span></li>';
+    h += '<li><span class="k">② 월별 합계<span class="s">' + months.length + '개월 · 금액은 표시하지 않아요</span></span>'
+      + '<span class="r">' + (badMonths.length ? badMonths.length + '개월 불일치' : chkChip(true, '모두 일치')) + '</span></li>';
+    monthRows.forEach(function (x) {
+      h += '<li><span class="k" style="padding-left:12px;color:#9FB0C6">' + esc(x.m) + '</span>'
+        + '<span class="r">' + chkChip(x.ok) + '</span></li>';
+    });
+    h += '<li><span class="k">③ 마지막 날짜<span class="s">'
+      + (srcLast === v2Last ? esc(srcLast || '-') : '기존 ' + esc(srcLast || '-') + ' / v2 ' + esc(v2Last || '-'))
+      + '</span></span><span class="r">' + chkChip(lastOk) + '</span></li>';
+    h += '</ul>';
+    h += '<p class="hint">이 점검은 건수·월·날짜만 비교해요. 금액·상호명·계좌는 화면에도, 어디에도 쓰지 않아요. 뱅크샐러드에서 지운 취소쌍·중복 정리 때문에 건수가 조금 다를 수 있어요.</p>';
+    $('#chkResult').innerHTML = h;
+    setChkMsg(allOk ? '일치해요.' : '불일치 항목을 확인해 보세요.', allOk ? 'ok' : 'warn');
+    toast(allOk ? '기존 머니북과 일치해요' : '불일치가 있어요');
+  }
+
+  var chkBusy = false;
+  async function runMatchCheck() {
+    if (chkBusy) return;
+    var pwEl = $('#chkPw');
+    var pw = (pwEl.value || '').trim();
+    if (!STATE.rows.length) {
+      setChkMsg('v2에 저장된 내역이 없어요. 먼저 기존 머니북을 불러와 주세요.', 'warn');
+      return;
+    }
+    if (!pw) { pwEl.focus(); setChkMsg('머니북 비밀번호를 넣어 주세요.'); return; }
+    if (!hasCrypto()) { setChkMsg('이 브라우저에서는 풀 수 없어요. https 주소로 열어 주세요.'); return; }
+
+    var scopeNote = '';
+    var target = $('#chkScope').value === 'all'
+      ? STATE.rows.slice()
+      : STATE.rows.filter(function (r) { return r[R.s] === SRC_LEGACY; });
+    if (!target.length) {
+      target = STATE.rows.slice();
+      scopeNote = 'v2에 기존 머니북분이 없어 전체 데이터와 비교했어요.';
+    }
+
+    chkBusy = true;
+    var btn = $('#btnCheckMatch');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>비교하는 중…';
+    setChkMsg('');
+    $('#chkResult').innerHTML = '';
+
+    var res = null, err = null;
+    try {
+      var meta = await fetchPayloadMeta();
+      var buf = await decryptPayload(pw, meta);
+      var integrity = '';
+      if (meta.sha256) {
+        try { integrity = ((await sha256Hex(buf)).toLowerCase() === String(meta.sha256).toLowerCase()) ? 'ok' : 'mismatch'; } catch (e) { }
+      }
+      var text = new TextDecoder('utf-8').decode(new Uint8Array(buf));
+      res = { src: rowsFromDoc(text, SRC_LEGACY), integrity: integrity, note: scopeNote };
+      res.srcN = res.src.length;
+      res.v2 = target;
+      res.v2N = target.length;
+    } catch (e) { err = e; }
+
+    pwEl.value = '';            // 비밀번호는 화면에서도 즉시 지운다
+    btn.disabled = false;
+    btn.textContent = '일치 점검 실행';
+    chkBusy = false;
+
+    if (err) {
+      var name = (err && err.name) || '';
+      if (name === 'OperationError') {
+        setChkMsg('비밀번호가 맞지 않아요. 다시 확인해 주세요.');
+      } else if (name === 'TypeError' || /payload_/.test(String(err && err.message))) {
+        setChkMsg('기존 머니북을 불러오지 못했어요. 잠시 뒤 다시 해 보세요.');
+      } else {
+        setChkMsg('점검하지 못했어요. 잠시 뒤 다시 해 보세요.');
+      }
+      return;
+    }
+    if (!res.srcN) {
+      setChkMsg('기존 머니북에서 내역을 읽지 못했어요. 파일이 바뀌지 않았는지 확인해 주세요.', 'warn');
+      return;
+    }
+    renderMatchResult(res);
+  }
+  $('#btnCheckMatch').addEventListener('click', runMatchCheck);
+  $('#chkPw').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); runMatchCheck(); }
+  });
+
+  /* ── ② 백업 무손상 테스트 (메모리에서만) ── */
+  var SELF_ROWS = [
+    ['2026-01-02', '09:10:00', '지출', '점검용 테스트 결제', -4500, '테스트카드 1234-5678-9012-3456', '생활·소비', '생활', '마트', SRC_PASTE],
+    ['2026-01-05', '12:30:00', '지출', '점검용 테스트 카페', -5600, '테스트 통장 110-123-456789', '생활·소비', '카페·간식', '커피/음료', SRC_PASTE],
+    ['2026-02-11', '08:00:00', '수입', '점검용 급여', 3000000, '테스트 통장', '수입', '급여', '미분류', SRC_PASTE],
+    ['2026-02-11', '08:00:00', '수입', '점검용 급여', 3000000, '테스트 통장', '수입', '급여', '미분류', SRC_PASTE],
+    ['2026-03-01', '19:45:00', '지출', '점검용 전화 010-7186-2399', -12000, '테스트 현금', '생활·소비', '식비', '한식', SRC_PASTE]
+  ];
+
+  function lsSnapshot() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        out.push(k + '\u0001' + String(localStorage.getItem(k) == null ? '' : localStorage.getItem(k)));
+      }
+    } catch (e) { return 'error'; }
+    out.sort();
+    return out.length + '\u0003' + out.join('\u0002');
+  }
+  function deepSame(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  async function runSelfTest() {
+    var btn = $('#btnSelfTest'), msg = $('#testMsg'), out = $('#testResult');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>확인하는 중…';
+    msg.className = 'msg warn';
+    msg.textContent = '메모리에서만 확인해요. 폰 저장소는 건드리지 않아요.';
+    out.innerHTML = '';
+
+    var items = [];
+    var before = lsSnapshot();
+    try {
+      var rows = SELF_ROWS.map(function (r) { return normalizeRow(r, SRC_PASTE); }).filter(Boolean);
+
+      // 1) 직렬화 왕복
+      var payload = {
+        app: APP_TAG, v: APP_VER, exportedAt: new Date().toISOString(),
+        meta: null, assets: null, rows: rows,
+        notes: [{ t: '2026-01-01 00:00', x: '점검용 메모' }], legacyHtml: null
+      };
+      var text = JSON.stringify(payload);
+      var rt = deepSame(payload, JSON.parse(text));
+      items.push({ k: '직렬화 왕복', ok: rt, s: rt ? '내역 ' + rows.length + '건·메모 1개 그대로' : '값이 달라졌어요' });
+
+      // 2) 암호화 왕복 (AES-256-GCM)
+      var testPw = 'self-test-' + Math.random().toString(36).slice(2, 10) + '9';
+      var encOk = false, wrongOk = false, encErr = '';
+      if (hasCrypto()) {
+        var enc = await encryptBackup(testPw, text);
+        var dec = await decryptBackup(testPw, enc);
+        encOk = dec === text && isEncryptedBackup(enc);
+        try { await decryptBackup(testPw + 'x', enc); } catch (e) { wrongOk = true; }
+      } else {
+        encErr = '이 브라우저에서는 암호화를 쓸 수 없어요(https 필요)';
+      }
+      items.push({
+        k: '암호화 왕복', ok: encOk && wrongOk,
+        s: encErr ? encErr : (encOk ? (wrongOk ? '잠그고 풀어도 그대로 · 틀린 비밀번호는 거절' : '틀린 비밀번호가 열렸어요') : '복호화 결과가 달라졌어요')
+      });
+
+      // 3) 병합·중복 건너뛰기
+      var base = rows.slice(0, 2);
+      var merged = mergeRows(base, rows);
+      var uniq = {};
+      base.concat(rows).forEach(function (r) { uniq[rowKey(r)] = 1; });
+      var expectUnique = Object.keys(uniq).length;
+      var mergeOk = merged.rows.length === expectUnique &&
+        (merged.added + merged.dup === rows.length) &&
+        merged.rows.length === base.length + merged.added;
+      items.push({
+        k: '병합 · 중복 건너뛰기', ok: mergeOk,
+        s: '기존 ' + base.length + '건 + 들어온 ' + rows.length + '건 → ' + merged.rows.length + '건 (중복 ' + merged.dup + '건 넘김)'
+      });
+
+      // 4) 마스킹
+      var cardMasked = rows[0][R.acc] === '테스트카드 ****3456';
+      var accMasked = rows[1][R.acc] === '테스트 통장 ****6789';
+      var phoneMasked = /\*{4}2399/.test(rows[4][R.n]);
+      var noLong = rows.every(function (r) {
+        return MASK_ROW_FIELDS.every(function (i) { return !/\d{8,}/.test(String(r[i] || '')); });
+      });
+      var maskOk = cardMasked && accMasked && phoneMasked && noLong;
+      items.push({
+        k: '긴 숫자 마스킹', ok: maskOk,
+        s: maskOk ? '카드·계좌·전화 뒤 4자리만 남김 (남은 8자리 숫자 0건)' : '가려지지 않은 긴 숫자가 있어요'
+      });
+
+      // 5) 폰 저장소 무변경
+      var after = lsSnapshot();
+      var lsSame = before === after;
+      items.push({ k: '폰 저장소(localStorage) 무변경', ok: lsSame, s: lsSame ? '한 바이트도 쓰지 않았어요' : '저장소가 바뀌었어요' });
+    } catch (e) {
+      items.push({ k: '테스트 실행', ok: false, s: '중간에 막혔어요: ' + ((e && e.name) || '알 수 없는 오류') });
+    }
+
+    var allOk = items.length > 0 && items.every(function (x) { return x.ok; });
+    out.innerHTML = '<div class="verdict ' + (allOk ? 'ok' : 'bad') + '">'
+      + (allOk ? '✅ 통과' : '⚠️ 실패') + ' · 검증 ' + items.length + '항목</div>'
+      + '<ul class="chkList">' + items.map(function (x) {
+        return '<li><span class="k">' + esc(x.k) + '<span class="s">' + esc(x.s) + '</span></span>'
+          + '<span class="r">' + chkChip(x.ok, '통과', '실패') + '</span></li>';
+      }).join('') + '</ul>'
+      + '<p class="hint">이 테스트는 가짜 샘플 행만 써요. 실제 내역·비밀번호·폰 저장소는 쓰지 않아요.</p>';
+
+    msg.className = 'msg ' + (allOk ? 'ok' : 'warn');
+    msg.textContent = allOk ? '모두 통과했어요. 폰 저장소는 그대로예요.' : '실패한 항목을 확인해 주세요.';
+    btn.disabled = false;
+    btn.textContent = '무손상 테스트 다시 하기';
+    toast(allOk ? '백업 왕복 테스트 통과' : '테스트에서 실패한 항목이 있어요');
+  }
+  $('#btnSelfTest').addEventListener('click', runSelfTest);
+
+  /* ── ③ 마스킹 현황 / 정리 ── */
+  function renderCheck() {
+    var st = maskStats();
+    $('#maskRows').textContent = fmt(st.rows) + '건';
+    $('#maskAcc').textContent = fmt(st.acc) + '건';
+    $('#maskNotes').textContent = fmt(st.notes) + '건';
+    $('#maskAssets').textContent = fmt(st.assets) + '건';
+    $('#maskTotal').innerHTML = fmt(st.total) + '<small>건 마스킹됨</small>';
+    var head = $('#maskHead');
+    head.className = 'verdict ' + (st.total ? 'ok' : 'bad');
+    head.textContent = st.total
+      ? '총 ' + fmt(st.total) + '건 마스킹됨 · 긴 숫자는 폰에 가려서 저장돼요'
+      : '아직 가린 긴 숫자가 없어요';
+  }
+
+  $('#btnMaskNow').addEventListener('click', function () {
+    var r = normalizeMaskedData();
+    renderAll();
+    var msg = $('#maskMsg');
+    msg.className = 'msg ' + (r.changed ? 'ok' : 'warn');
+    msg.textContent = r.changed
+      ? ('긴 숫자 ' + fmt(r.newly) + '건을 새로 가렸어요. 지금 총 ' + fmt(r.total) + '건 마스킹됨.')
+      : ('가릴 숫자가 더 없어요. (총 ' + fmt(r.total) + '건 마스킹됨)');
+    toast(r.changed ? ('긴 숫자 ' + fmt(r.newly) + '건을 가렸어요') : '정리할 게 없어요');
+  });
+
+  /* ══════════════════════════════════════════════════════════
      잠그기 / 비우기
      ══════════════════════════════════════════════════════════ */
   function wipeLocal() {
@@ -1912,6 +2392,7 @@
     renderRows();
     renderNotes();
     renderStorageStatus();
+    renderCheck();
     monthOptions($('#pasteMonth'), $('#pasteMonth').value || todayISO().slice(0, 7));
   }
 
