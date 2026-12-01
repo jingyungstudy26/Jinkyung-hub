@@ -1693,6 +1693,7 @@
         STATE.notes.splice(idx, 1);
         persistNotes();
         renderNotes();
+        renderCheck();
       });
     });
   }
@@ -1707,6 +1708,7 @@
     msg.className = 'msg ok';
     msg.textContent = '폰에 저장했어요.';
     renderNotes();
+    renderCheck();
     renderStorageStatus();
   });
 
