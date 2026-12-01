@@ -400,7 +400,7 @@
         <option value="merge">병합 (중복은 건너뛰기)</option>
         <option value="replace">덮어쓰기</option>
       </select>
-      <input type="file" id="importFile" accept=".json,application/json" class="sr">
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn soft" id="btnImport" type="button" style="margin-top:10px">파일 고르기</button>
       <p class="msg" id="importMsg" role="status" aria-live="polite"></p>
     </div>
@@ -1162,7 +1162,6 @@
         var bare = c.replace(/^#/, '').trim();
         if (!cat2 && (MID_CATS.indexOf(bare) >= 0 || BIG_CATS.indexOf(bare) >= 0)) {
           if (MID_CATS.indexOf(bare) >= 0) cat2 = bare;
-          else if (bare === '수입') cat2 = '급여';
           consumed[c] = 1;
           return;
         }
@@ -1364,6 +1363,7 @@
     msg.className = 'msg ok';
     msg.textContent = '폰에 저장했어요.';
     renderNotes();
+    renderStorageStatus();
   });
 
   /* ══════════════════════════════════════════════════════════
